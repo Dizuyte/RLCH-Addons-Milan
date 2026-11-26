@@ -8,7 +8,7 @@ EN
 - Without it, the game swaps the two players instead.
 - Works from the main menu, it does not depend on the addons of a save.
 
-Install: put the "world-editor-autosub" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "World editor: automatic replacement" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "world-editor-autosub" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "World editor: automatic replacement" on when you create a new career (the addons of a save can not be changed later).
 
 FR
 --
@@ -16,6 +16,6 @@ FR
 - Sans lui, le jeu echange les deux joueurs.
 - Marche depuis le menu principal, il ne depend pas des addons d'une save.
 
-Installation : mets le dossier "world-editor-autosub" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "World editor: automatic replacement" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "world-editor-autosub" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "World editor: automatic replacement" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 
 License / Licence: All rights reserved (Milan)

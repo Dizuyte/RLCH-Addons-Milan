@@ -9,7 +9,7 @@ Pick only what you want for each career: every addon is turned on or off for eac
 
 1. Install [RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager/releases) first.
 2. Download the addons from the [releases](https://github.com/Dizuyte/RLCH-Addons-Milan/releases): the full pack, or one zip per addon.
-3. Unzip the folders into `Documents\RL Career Hub+\addons`, then restart RL Career Hub+.
+3. Unzip the folders into `Documents\RLC Hub Addon Manager\addons`, then restart RLC Hub Addon Manager.
 4. Create a new career and turn the addons on above the Start button.
 
 Each addon folder has its own `README.txt` (English + French) explaining what it does.
@@ -19,7 +19,7 @@ Each addon folder has its own `README.txt` (English + French) explaining what it
 | Addon | Folder | Author | What it does | Needs |
 |---|---|---|---|---|
 | **Archives** | `archives` | Milan | Liquipedia-style Archives tab: every season, region and event of the save, the RLCS ranking and a page per team. | - |
-| **Pro camera for the bots** | `bot-cam` | Milan | When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RL Career Hub+ before Rocket League. | - |
+| **Pro camera for the bots** | `bot-cam` | Milan | When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RLC Hub Addon Manager before Rocket League. | - |
 | **Club business** | `club-business` | Milan | Office > Club business: a club store (V-Hive style) and a stream studio that bring money and followers every week, and a bootcamp facility other clubs of your region rent. | - |
 | **Club offers** | `club-offers` | Milan | Other clubs offer you their job during the transfer windows, depending on your results; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers. | - |
 | **Esports World Cup** | `ewc` | Milan | The 3v3 Esports World Cup between Major 2 and the LCQ, like IRL: 15 invited clubs, an EWC Last Chance Qualifier, 2 GSL groups then playoffs, and the real $1,000,000 prize pool. | `rlc-events` |
@@ -57,6 +57,6 @@ reused elsewhere without Milan's written permission. Third-party parts keep thei
 ## Français
 
 Toutes les fonctionnalités de **RLC Enhancer**, en addons séparés pour **RLC Hub Addon Manager**. Installe d'abord RLC Hub Addon Manager, puis
-dézippe les dossiers d'addons dans `Documents\RL Career Hub+\addons`, relance, et active-les en créant une nouvelle
+dézippe les dossiers d'addons dans `Documents\RLC Hub Addon Manager\addons`, relance, et active-les en créant une nouvelle
 carrière. Chaque dossier a son `README.txt` (anglais + français) qui explique ce qu'il fait. Les addons d'une save peuvent
 être changés plus tard depuis l'onglet Setup, après deux avertissements (ça peut casser la save).

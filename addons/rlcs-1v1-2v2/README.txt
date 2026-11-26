@@ -11,7 +11,7 @@ EN
 - Prize money, a 1v1/2v2 ranking, real Rocket League titles for the winners (1v1/2v2 Regional and World Champion) and targets from the board.
 - Needs "RLCS events (shared)", turned on with it.
 
-Install: put the "rlcs-1v1-2v2" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "RLCS 1v1 & 2v2" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "rlcs-1v1-2v2" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "RLCS 1v1 & 2v2" on when you create a new career (the addons of a save can not be changed later).
 Also put the folder(s) rlc-events (in the same zip) in the addons folder.
 
 FR
@@ -23,7 +23,7 @@ FR
 - Des gains, un classement 1v1/2v2, de vrais titres Rocket League pour les vainqueurs (champion regional et du monde 1v1/2v2) et des objectifs du board.
 - Il faut "RLCS events (shared)", active avec lui.
 
-Installation : mets le dossier "rlcs-1v1-2v2" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "RLCS 1v1 & 2v2" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "rlcs-1v1-2v2" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "RLCS 1v1 & 2v2" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 Mets aussi le(s) dossier(s) rlc-events (dans le meme zip) dans le dossier addons.
 
 License / Licence: All rights reserved (Milan)

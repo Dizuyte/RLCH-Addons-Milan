@@ -9,7 +9,7 @@ EN
 - New careers start with no scout: hire them when you need them.
 - Needs "RLC Enhancer staff (shared)", turned on with it.
 
-Install: put the "scout-levels" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Scout levels" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "scout-levels" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Scout levels" on when you create a new career (the addons of a save can not be changed later).
 Also put the folder(s) rlc-staff (in the same zip) in the addons folder.
 
 FR
@@ -19,7 +19,7 @@ FR
 - Une nouvelle carriere commence sans scout : embauche-les quand tu en as besoin.
 - Il faut "RLC Enhancer staff (shared)", active avec lui.
 
-Installation : mets le dossier "scout-levels" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Scout levels" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "scout-levels" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Scout levels" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 Mets aussi le(s) dossier(s) rlc-staff (dans le meme zip) dans le dossier addons.
 
 License / Licence: All rights reserved (Milan)

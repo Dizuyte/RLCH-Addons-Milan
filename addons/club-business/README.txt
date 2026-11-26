@@ -10,7 +10,7 @@ EN
 - Bootcamp facility ($350K): clubs of your region ask to rent it the week before a LAN (up to 3 times a season); you accept or decline from the mail.
 - Income is shown in the window and in the club ledger.
 
-Install: put the "club-business" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Club business" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "club-business" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Club business" on when you create a new career (the addons of a save can not be changed later).
 
 FR
 --
@@ -20,6 +20,6 @@ FR
 - Locaux de bootcamp (350 K$) : des clubs de ta region demandent a les louer la semaine avant une LAN (jusqu'a 3 fois par saison) ; tu acceptes ou refuses depuis le mail.
 - Les revenus sont affiches dans la fenetre et dans les comptes du club.
 
-Installation : mets le dossier "club-business" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Club business" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "club-business" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Club business" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 
 License / Licence: All rights reserved (Milan)

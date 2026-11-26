@@ -9,7 +9,7 @@ EN
 - Accepting an offer with a conflict needs a second click, so you can't miss it by accident.
 - Needs "RLC Enhancer staff (shared)", turned on with it.
 
-Install: put the "media-warning" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Media offers warning" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "media-warning" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Media offers warning" on when you create a new career (the addons of a save can not be changed later).
 Also put the folder(s) rlc-staff (in the same zip) in the addons folder.
 
 FR
@@ -19,7 +19,7 @@ FR
 - Accepter une offre avec un conflit demande un deuxieme clic, pour ne pas le rater.
 - Il faut "RLC Enhancer staff (shared)", active avec lui.
 
-Installation : mets le dossier "media-warning" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Media offers warning" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "media-warning" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Media offers warning" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 Mets aussi le(s) dossier(s) rlc-staff (dans le meme zip) dans le dossier addons.
 
 License / Licence: All rights reserved (Milan)

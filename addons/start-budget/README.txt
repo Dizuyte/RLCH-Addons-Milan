@@ -8,7 +8,7 @@ EN
 - the club's own, Small ($250K), Mid ($1M), Big ($3M) or any amount you type (for example 1500000, 750K or 2.5M).
 - The board mail of the first day shows the budget you picked.
 
-Install: put the "start-budget" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Starting transfer budget" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "start-budget" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Starting transfer budget" on when you create a new career (the addons of a save can not be changed later).
 
 FR
 --
@@ -16,6 +16,6 @@ FR
 - celui du club, Petit (250 K$), Moyen (1 M$), Gros (3 M$) ou le montant que tu veux (par exemple 1500000, 750K ou 2.5M).
 - Le mail du board du premier jour affiche le budget choisi.
 
-Installation : mets le dossier "start-budget" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Starting transfer budget" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "start-budget" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Starting transfer budget" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 
 License / Licence: All rights reserved (Milan)

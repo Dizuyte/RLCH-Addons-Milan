@@ -8,7 +8,7 @@ EN
 - Every club you managed with its dates, why you left (sacked, offer accepted), the titles you won there and your RLCS ranking season by season.
 - When you change club, the save takes the name of your new club (unless you gave it your own name).
 
-Install: put the "my-career" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "My career" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "my-career" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "My career" on when you create a new career (the addons of a save can not be changed later).
 
 FR
 --
@@ -16,6 +16,6 @@ FR
 - Chaque club entraine avec ses dates, pourquoi tu es parti (vire, offre acceptee), les titres gagnes et ton classement RLCS saison par saison.
 - Quand tu changes de club, la save prend le nom du nouveau club (sauf si tu lui as donne ton propre nom).
 
-Installation : mets le dossier "my-career" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "My career" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "my-career" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "My career" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 
 License / Licence: All rights reserved (Milan)

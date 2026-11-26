@@ -11,7 +11,7 @@ EN
 - Real prize pool: $1,000,000 ($400K for the winner), fame for the champion, and a bonus target from the board.
 - Needs "RLCS events (shared)", turned on with it.
 
-Install: put the "ewc" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Esports World Cup" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "ewc" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Esports World Cup" on when you create a new career (the addons of a save can not be changed later).
 Also put the folder(s) rlc-events (in the same zip) in the addons folder.
 
 FR
@@ -23,7 +23,7 @@ FR
 - Vrai cashprize : 1 000 000 $ (400 K$ pour le vainqueur), de la notoriete pour le champion et un objectif bonus du board.
 - Il faut "RLCS events (shared)", active avec lui.
 
-Installation : mets le dossier "ewc" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Esports World Cup" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "ewc" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Esports World Cup" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 Mets aussi le(s) dossier(s) rlc-events (dans le meme zip) dans le dossier addons.
 
 License / Licence: All rights reserved (Milan)
