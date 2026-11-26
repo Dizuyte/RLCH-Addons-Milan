@@ -1,4 +1,4 @@
-/* World editor: automatic replacement - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* World editor: automatic replacement - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window only (World editor, from the main menu).
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {

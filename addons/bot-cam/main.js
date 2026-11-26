@@ -1,4 +1,4 @@
-/* Pro camera for the bots - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Pro camera for the bots - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: copies the rlcbotcam BakkesMod plugin, has Rocket League load it, and turns it on or off for each save when a match starts.
    No copy, reuse or redistribution without Milan's written permission. */
 

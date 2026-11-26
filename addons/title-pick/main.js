@@ -1,4 +1,4 @@
-/* In-game title pick - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* In-game title pick - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3: choose which title each player of your club (and your own player) shows above his
    car in Rocket League. The game builds those lines with titles.matchLines (engine.matchTitleLines calls it when a
    match starts): we let it build them, then swap the line of every player who has a picked title. */

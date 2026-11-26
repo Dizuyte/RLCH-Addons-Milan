@@ -1,10 +1,10 @@
-/* RLCS events (shared) - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* RLCS events (shared) - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: calendar, board targets, home bracket, match day of the 1v1/2v2 and EWC events.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    simRlcGame: function (all) { return hubPlus.call("rlc-events", "sim-game", { all: !!all }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
-    playRlcMatch: function () { return hubPlus.call("rlc-events", "play-match", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    simRlcGame: function (all) { return hubPlus.call("rlc-events", "sim-game", { all: !!all }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
+    playRlcMatch: function () { return hubPlus.call("rlc-events", "play-match", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 ;/* ===== RLC ENHANCER (Claude) : RLCS 1v1 / 2v2 dans le calendrier ===== */
 (function () {

@@ -1,4 +1,4 @@
-/* RLCS events (shared) - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* RLCS events (shared) - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: shared by "RLCS 1v1 & 2v2" and "Esports World Cup": events, brackets, results, prizes, your matches.
    No copy, reuse or redistribution without Milan's written permission. */
 
@@ -79,7 +79,7 @@ module.exports = function (hub) {
     if (m.season != null && m.season !== state.season) m.ranking = { "1v1": {}, "2v2": {} };
     m.season = state.season;
     const mk = (mode, kind, name, start, days) => ({ id: m.nextId++, mode, kind, name, startDate: start, endDate: addDays(start, days - 1), stage: "pending", results: {}, reminded: false });
-    // RLC Hub+: 1v1/2v2 events with the "RLCS 1v1 & 2v2" addon, EWC with the "Esports World Cup" addon
+    // RLC Hub Addon Manager: 1v1/2v2 events with the "RLCS 1v1 & 2v2" addon, EWC with the "Esports World Cup" addon
     m.events = (hub.has(state, "rlcs-1v1-2v2") ? [
       mk("2v2", "open", "RLCS 2v2 Open", addDays(major2.endDate, 6), 3),
       mk("1v1", "open", "RLCS 1v1 Open", addDays(major2.endDate, 20), 3),

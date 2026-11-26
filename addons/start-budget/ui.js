@@ -1,9 +1,9 @@
-/* Starting transfer budget - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Starting transfer budget - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: the budget buttons above Start on the new-career screen.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    setStartBudget: function (v) { return hubPlus.call("start-budget", "set-budget", v == null ? null : Number(v)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    setStartBudget: function (v) { return hubPlus.call("start-budget", "set-budget", v == null ? null : Number(v)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 ;/* ===== RLC ENHANCER (Claude) : equipe sur mesure + budget de depart ===== */
 (function () {

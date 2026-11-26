@@ -1,10 +1,10 @@
-/* Club business - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Club business - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: Office > Club business.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    buyBuilding: function (key) { return hubPlus.call("club-business", "buy", String(key)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
-    answerBootcamp: function (id, yes) { return hubPlus.call("club-business", "bootcamp", { id: Number(id), yes: !!yes }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    buyBuilding: function (key) { return hubPlus.call("club-business", "buy", String(key)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
+    answerBootcamp: function (id, yes) { return hubPlus.call("club-business", "bootcamp", { id: Number(id), yes: !!yes }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 /* ===== RLC ENHANCER : Bureau > Boutique & stream (batiments qui rapportent chaque semaine) ===== */
 (function () {
@@ -166,7 +166,7 @@
 })();
 })();
 
-// RLC Hub+: in RLC Enhancer the Office tile came with "My career"; without that addon it is added here
+// RLC Hub Addon Manager: in RLC Enhancer the Office tile came with "My career"; without that addon it is added here
 (function () {
   function alone() { return !(window.__hubPlusOn && window.__hubPlusOn("my-career")); }
   try {

@@ -1,4 +1,4 @@
-/* Archives addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Archives addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer's Archives: a Liquipedia for the career. Every season, every region, every event (game events,
    plus 1v1/2v2/EWC if a save has that data) with final standings and series, the RLCS ranking and each team's history.
    Everything comes from the game's own seasonHistory + the current season: nothing is added to the save. */

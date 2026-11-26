@@ -1,12 +1,12 @@
-/* Pro presets - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Pro presets - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: puts the RLCareerProPresets hook in the copy's start_match.py (once) and turns it on or off for each save before a match.
    No copy, reuse or redistribution without Milan's written permission. */
 
 const fs = require("fs");
 const path = require("path");
 module.exports = function (hub) {
-  const BEGIN = "# >>> RLC Hub+ pro presets hook (addon pro-presets, delete this block to disable) >>>";
-  const END = "# <<< RLC Hub+ pro presets hook <<<";
+  const BEGIN = "# >>> RLC Hub Addon Manager pro presets hook (addon pro-presets, delete this block to disable) >>>";
+  const END = "# <<< RLC Hub Addon Manager pro presets hook <<<";
   const ANCHORS = ["# <<< RLCareerBotMixer hook <<<", 'spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))'];
   const flag = path.join(hub.dir, "ON");
   function setFlag(yes) {

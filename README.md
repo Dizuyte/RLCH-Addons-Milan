@@ -1,13 +1,13 @@
 # RLCH Addons (Milan)
 
-Every feature of **RLC Enhancer**, as separate addons for **[RLC Hub+](https://github.com/Dizuyte/RLC-Hub-Addon-Manager)**,
+Every feature of **RLC Enhancer**, as separate addons for **[RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager)**,
 the addon manager for RL Career Hub. By Milan (Dizuyte). Version **1.3.0**, for RL Career Hub **0.2.0-beta.33**.
 
 Pick only what you want for each career: every addon is turned on or off for each save on the new-career screen.
 
 ## Install
 
-1. Install [RLC Hub+](https://github.com/Dizuyte/RLC-Hub-Addon-Manager/releases) first.
+1. Install [RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager/releases) first.
 2. Download the addons from the [releases](https://github.com/Dizuyte/RLCH-Addons-Milan/releases): the full pack, or one zip per addon.
 3. Unzip the folders into `Documents\RL Career Hub+\addons`, then restart RL Career Hub+.
 4. Create a new career and turn the addons on above the Start button.
@@ -43,20 +43,20 @@ Shared libraries (not shown in the picker, turned on by the addons that need the
 
 ## Credits
 
-- **Pro presets**: [RLCareerProPresets](https://github.com/Managone/RLCareerProPresets) by **Matiyo** (MIT), ported to RLC Hub+ by Milan.
-- **In-game title pick**: from [RL Career+](https://github.com/jinxy6/RL-Career-Plus) by **Jinxy** (MIT), ported to RLC Hub+ by Milan.
+- **Pro presets**: [RLCareerProPresets](https://github.com/Managone/RLCareerProPresets) by **Matiyo** (MIT), ported to RLC Hub Addon Manager by Milan.
+- **In-game title pick**: from [RL Career+](https://github.com/jinxy6/RL-Career-Plus) by **Jinxy** (MIT), ported to RLC Hub Addon Manager by Milan.
 - Everything else: Milan, from RLC Enhancer v1.3.
 
 ## License
 
-All rights reserved, see [LICENSE.txt](LICENSE.txt): the code can be read, and the addons used in RLC Hub+, but not
+All rights reserved, see [LICENSE.txt](LICENSE.txt): the code can be read, and the addons used in RLC Hub Addon Manager, but not
 reused elsewhere without Milan's written permission. Third-party parts keep their own MIT licenses.
 
 ---
 
 ## Français
 
-Toutes les fonctionnalités de **RLC Enhancer**, en addons séparés pour **RLC Hub+**. Installe d'abord RLC Hub+, puis
+Toutes les fonctionnalités de **RLC Enhancer**, en addons séparés pour **RLC Hub Addon Manager**. Installe d'abord RLC Hub Addon Manager, puis
 dézippe les dossiers d'addons dans `Documents\RL Career Hub+\addons`, relance, et active-les en créant une nouvelle
 carrière. Chaque dossier a son `README.txt` (anglais + français) qui explique ce qu'il fait. Les addons d'une save peuvent
 être changés plus tard depuis l'onglet Setup, après deux avertissements (ça peut casser la save).

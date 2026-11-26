@@ -1,4 +1,4 @@
-My career - addon for RLC Hub+
+My career - addon for RLC Hub Addon Manager
 =============================
 Author: Milan   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
 

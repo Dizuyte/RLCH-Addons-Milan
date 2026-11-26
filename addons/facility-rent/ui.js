@@ -1,9 +1,9 @@
-/* Facility rent - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Facility rent - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: the monthly rent on the facility cards.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    staff: function (act) { return hubPlus.call("rlc-staff", "staff", act || {}).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    staff: function (act) { return hubPlus.call("rlc-staff", "staff", act || {}).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 /* ===== RLC ENHANCER : coach d'entrainement, niveaux des scouts, entretien des installations, alerte medias ===== */
 (function () {

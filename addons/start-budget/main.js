@@ -1,4 +1,4 @@
-/* Starting transfer budget - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Starting transfer budget - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: the budget picked on the new-career screen is given to the club when the save is created.
    No copy, reuse or redistribution without Milan's written permission. */
 

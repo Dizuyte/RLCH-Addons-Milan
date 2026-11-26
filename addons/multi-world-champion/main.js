@@ -1,4 +1,4 @@
-/* Multiple World Champion title - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Multiple World Champion title - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: the "Nx RLCS World Champion" title (this ran at the end of engine/titles.js).
    No copy, reuse or redistribution without Milan's written permission. */
 

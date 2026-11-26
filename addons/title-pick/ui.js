@@ -1,4 +1,4 @@
-/* In-game title pick - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* In-game title pick - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Game window part, taken from RLC Enhancer v1.3: the title card in the player profile (players of your club and
    your own player). Look of the selector from the Tag Selector of RL Career+ by Jinxy (MIT).
    Uses the game's globals: playerModalHtml, C, S, teamById, faceHtml, tl, showToast. */

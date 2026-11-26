@@ -1,4 +1,4 @@
-/* Club offers - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Club offers - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: offers during the windows, accepting (you change club, even region), declining, offers after a sacking.
    No copy, reuse or redistribution without Milan's written permission. */
 
@@ -9,7 +9,7 @@ module.exports = function (hub) {
   with (hub.scope("league")) {
 ;/* ===== RLC ENHANCER (Claude) : offres de clubs pour le manager ===== */
 (function () {
-  // (texts: addon.json "lang", installed by RLC Hub+)
+  // (texts: addon.json "lang", installed by RLC Hub Addon Manager)
 
   const OFFER_DAYS_MIN = 6, OFFER_DAYS_MAX = 10, OFFSEASON_LEN = 28;
   const regionName = (state, id) => ((state.regions || []).find((r) => r.id === id) || {}).name || String(id || "").toUpperCase();

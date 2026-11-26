@@ -1,4 +1,4 @@
-/* My career - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* My career - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: Office > My career.
    No copy, reuse or redistribution without Milan's written permission. */
 /* ===== RLC ENHANCER : Bureau > Ma carriere (clubs, dates, depart, titres, classement par saison) ===== */

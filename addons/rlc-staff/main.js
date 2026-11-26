@@ -1,4 +1,4 @@
-/* RLC Enhancer staff (shared) - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* RLC Enhancer staff (shared) - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: shared by Training coach, Scout levels, Facility rent, Monthly expenses and Media warning; each part only runs in saves with its addon.
    No copy, reuse or redistribution without Milan's written permission. */
 

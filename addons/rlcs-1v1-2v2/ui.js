@@ -1,9 +1,9 @@
-/* RLCS 1v1 & 2v2 - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* RLCS 1v1 & 2v2 - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: your 1v1 player and 2v2 duo in the Squad tab.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    setModePicks: function (picks) { return hubPlus.call("rlcs-1v1-2v2", "picks", picks).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    setModePicks: function (picks) { return hubPlus.call("rlcs-1v1-2v2", "picks", picks).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 ;/* ===== RLC ENHANCER (Claude) : RLCS 1v1 / 2v2 (UI, onglet Effectif) ===== */
 (function () {

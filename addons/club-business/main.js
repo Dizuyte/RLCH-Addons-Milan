@@ -1,4 +1,4 @@
-/* Club business - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Club business - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: buildings, weekly income, bootcamp rentals.
    No copy, reuse or redistribution without Milan's written permission. */
 

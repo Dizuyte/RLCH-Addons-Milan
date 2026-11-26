@@ -1,4 +1,4 @@
-/* Archives addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Archives addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Game window part: the Archives tab (between Socials and the inbox), taken from RLC Enhancer.
    Uses the game's globals: tab, tabInnerHtml, topbarHtml, render, tl, crest, fmtDateShort, fmtMoney, showToast, S. */
 (function () {

@@ -1,11 +1,11 @@
-/* Club offers - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* Club offers - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Game window: the offers card and window.
    No copy, reuse or redistribution without Milan's written permission. */
 (function () {
   var rlcMod = {
-    acceptJob: function (id) { return hubPlus.call("club-offers", "accept", Number(id)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
-    declineJob: function (id) { return hubPlus.call("club-offers", "decline", id == null ? null : Number(id)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
-    ensureJobs: function () { return hubPlus.call("club-offers", "ensure", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub+"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
+    acceptJob: function (id) { return hubPlus.call("club-offers", "accept", Number(id)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
+    declineJob: function (id) { return hubPlus.call("club-offers", "decline", id == null ? null : Number(id)).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
+    ensureJobs: function () { return hubPlus.call("club-offers", "ensure", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 ;/* ===== RLC ENHANCER (Claude) : offres de clubs (UI) ===== */
 (function () {

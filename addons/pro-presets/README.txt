@@ -1,4 +1,4 @@
-Pro presets - addon for RLC Hub+
+Pro presets - addon for RLC Hub Addon Manager
 ===============================
 Author: Matiyo   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
 
@@ -8,7 +8,7 @@ EN
 - Read from about 78,000 pro replays (677 players). Made by Matiyo: RLCareerProPresets (MIT license), https://github.com/Managone/RLCareerProPresets
 - Settings in config.json (in this folder): colours (player or club), force a car for a player, looks per player...
 - Only in saves with this addon: in the other saves the bots keep the hub's usual cars.
-- Ported to RLC Hub+ by Milan.
+- Ported to RLC Hub Addon Manager by Milan.
 
 Install: put the "pro-presets" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Pro presets" on when you create a new career (the addons of a save can not be changed later).
 
@@ -18,7 +18,7 @@ FR
 - Tires d'environ 78 000 replays de pros (677 joueurs). Fait par Matiyo : RLCareerProPresets (licence MIT), https://github.com/Managone/RLCareerProPresets
 - Reglages dans config.json (dans ce dossier) : couleurs (joueur ou club), forcer une voiture pour un joueur, nombre de looks par joueur...
 - Seulement dans les saves avec cet addon : dans les autres, les bots gardent les voitures habituelles du hub.
-- Porte sur RLC Hub+ par Milan.
+- Porte sur RLC Hub Addon Manager par Milan.
 
 Installation : mets le dossier "pro-presets" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Pro presets" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
 

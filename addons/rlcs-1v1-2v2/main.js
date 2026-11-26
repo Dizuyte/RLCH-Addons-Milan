@@ -1,4 +1,4 @@
-/* RLCS 1v1 & 2v2 - addon for RLC Hub+ - (c) 2026 Milan. All rights reserved.
+/* RLCS 1v1 & 2v2 - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: 1v1/2v2 titles (real game titles) and your picks. The events themselves come from "RLCS events (shared)".
    No copy, reuse or redistribution without Milan's written permission. */
 
