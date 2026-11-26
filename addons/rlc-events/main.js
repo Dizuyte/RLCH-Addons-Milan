@@ -734,7 +734,8 @@ module.exports = function (hub) {
   }
   function runEvent(state, m, ev, rand) {
     const dayIdx = Math.min(eventDays(ev) - 1, daysBetween(ev.startDate, state.currentDate));
-    if (dayIdx < 0) return;
+    // RLC Hub Addon Manager: with "Better betting", the draw is made the day before so the first matches can be bet on
+    if (dayIdx < 0 && !(dayIdx === -1 && ev.stage === "pending" && earlyDraw(state))) return;
     if (ev.stage === "pending") {
       // ouverture : on fige les inscrits et le tableau
       if (ev.kind === "open") {
@@ -763,7 +764,7 @@ module.exports = function (hub) {
       ev.stage = "live";
       ev.dayDone = -1;
     }
-    if (ev.stage !== "live") return;
+    if (ev.stage !== "live" || dayIdx < 0) return;
     // reprise apres ton match : on rejoue la journee en cours pour ta region
     for (const key of Object.keys(ev.regions || {})) {
       const reg = ev.regions[key];
@@ -792,6 +793,7 @@ module.exports = function (hub) {
       else finishWorlds(state, m, ev);
     }
   }
+  function earlyDraw(state) { try { return hub.has(state, "better-betting"); } catch (e) { return false; } }
   function pendingOf(state) {
     const m = state && state.rlcModes;
     if (!m) return null;
@@ -946,7 +948,7 @@ module.exports = function (hub) {
           body: (ev.mode === "2v2" ? tl("The duo {names} will play it for the club.", { names }) : tl("{names} will play it for the club.", { names })) + " " +
             tl("The board expects a top {n} finish.", { n: targetFor(state, n) }) + " " + tl("You can change your pick in the Squad tab, under 1v1 / 2v2.") });
       }
-      if (cmpDate(state.currentDate, ev.startDate) < 0) continue;
+      if (cmpDate(state.currentDate, ev.startDate) < 0 && !(ev.stage === "pending" && earlyDraw(state) && cmpDate(addDays(state.currentDate, 1), ev.startDate) === 0)) continue;
       const r = rand || makeRand(nameSeed("rlc-modes:" + ev.id + ":" + state.currentDate));
       runEvent(state, m, ev, r);
       if (pendingOf(state)) return; // un seul match a la fois : le temps s'arrete

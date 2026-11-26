@@ -20,8 +20,9 @@ Each addon folder has its own `README.txt` (English + French) explaining what it
 |---|---|---|---|---|
 | **Archives** | `archives` | Milan | Liquipedia-style Archives tab: every season, region and event of the save, the RLCS ranking and a page per team. | - |
 | **Pro camera for the bots** | `bot-cam` | Milan | When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RLC Hub Addon Manager before Rocket League. | - |
+| **Better betting** | `better-betting` | Milan | Combos in the Betting window (2 to 10 picks, the odds multiply), and the 1v1 / 2v2 / EWC matches of the other addons on the book. | - |
 | **Club business** | `club-business` | Milan | Office > Club business: a club store (V-Hive style) and a stream studio that bring money and followers every week, and a bootcamp facility other clubs of your region rent. | - |
-| **Club offers** | `club-offers` | Milan | Other clubs offer you their job during the transfer windows, depending on your results; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers. | - |
+| **Club offers** | `club-offers` | Milan | Other clubs offer you their job during the transfer windows, depending on your reputation as a manager over several seasons; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers. | - |
 | **Esports World Cup** | `ewc` | Milan | The 3v3 Esports World Cup between Major 2 and the LCQ, like IRL: 15 invited clubs, an EWC Last Chance Qualifier, 2 GSL groups then playoffs, and the real $1,000,000 prize pool. | `rlc-events` |
 | **Facility rent** | `facility-rent` | Milan | Your biggest facility costs a rent of 1.5% of its price every month, shown on each facility card. | `rlc-staff` |
 | **Media offers warning** | `media-warning` | Milan | A big red warning when a player you send to the media would miss an Open, a Major, the Worlds, a 1v1/2v2 event or a league match; accepting needs a second click. | `rlc-staff` |
