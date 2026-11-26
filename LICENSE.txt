@@ -1,0 +1,79 @@
+RLCH Addons (Milan) - License
+=============================
+Copyright (c) 2026 Milan. All rights reserved.
+
+These are addons for RLC Hub+, an unofficial addon manager for RL Career Hub. They are
+not made, endorsed or supported by the RL Career Hub team. RL Career Hub and its code
+belong to their owners and are not included here.
+
+The source code of these addons is public so that anyone can read and review it.
+"Public" does not mean free to reuse.
+
+You may:
+- read and study the source code;
+- download these addons from this repository or the official post and use them in
+  RLC Hub+ on your own computer, for personal, non-commercial use.
+
+Nobody may, without Milan's prior written permission (this includes the
+RL Career Hub team):
+- copy, reuse or adapt these addons or any part of their code in any other project,
+  mod, addon or product, including RL Career Hub itself;
+- share, re-upload or redistribute these addons, original or modified;
+- use these addons or their code commercially;
+- remove or change this license or the credits.
+
+Written permission means a written message from Milan (for example on Discord)
+that explicitly says what is allowed.
+
+These addons are provided "as is", without any warranty. Back up your saves. The
+author is not responsible for any damage or data loss.
+
+Contact: Milan, on the RL Career Hub Discord.
+
+Third-party part: in "addons/pro-presets", the files liveries.py, liveries.json and
+config.json are RLCareerProPresets by Matiyo, https://github.com/Managone/RLCareerProPresets,
+under the MIT license (Copyright (c) 2026 Matiyo, see LICENSE in that folder). This
+license does not cover them: they stay under their own MIT license.
+
+Third-party part: "addons/title-pick" comes from RL Career+ by Jinxy,
+https://github.com/jinxy6/RL-Career-Plus, under the MIT license (Copyright (c) 2026
+Jinxy). This license does not cover that part.
+
+-------------------------------------------------------------------------------
+
+RLCH Addons (Milan) - Licence (traduction francaise)
+====================================================
+Copyright (c) 2026 Milan. Tous droits reserves.
+
+Ce sont des addons pour RLC Hub+, un gestionnaire d'addons non officiel pour RL Career
+Hub. Ils ne sont ni faits, ni approuves, ni supportes par l'equipe de RL Career Hub.
+RL Career Hub et son code appartiennent a leurs proprietaires et ne sont pas inclus.
+
+Le code source de ces addons est public pour que tout le monde puisse le lire et le
+verifier. "Public" ne veut pas dire libre de reutilisation.
+
+Tu peux :
+- lire et etudier le code source ;
+- telecharger ces addons depuis ce depot ou le post officiel et les utiliser dans
+  RLC Hub+ sur ton propre ordinateur, pour un usage personnel et non commercial.
+
+Personne ne peut, sans l'accord ecrit prealable de Milan (equipe de RL Career Hub
+comprise) :
+- copier, reutiliser ou adapter ces addons ou une partie de leur code dans un autre
+  projet, mod, addon ou produit, y compris RL Career Hub lui-meme ;
+- partager, re-uploader ou redistribuer ces addons, originaux ou modifies ;
+- utiliser ces addons ou leur code a des fins commerciales ;
+- retirer ou modifier cette licence ou les credits.
+
+Un accord ecrit, c'est un message ecrit de Milan (par exemple sur Discord) qui dit
+clairement ce qui est autorise.
+
+Ces addons sont fournis "tels quels", sans garantie. Sauvegarde tes saves. L'auteur
+n'est pas responsable des dommages ou pertes de donnees.
+
+Partie tierce : dans "addons/pro-presets", les fichiers liveries.py, liveries.json et
+config.json sont RLCareerProPresets par Matiyo, sous licence MIT (voir LICENSE dans ce
+dossier). Cette licence ne les couvre pas.
+
+Partie tierce : "addons/title-pick" vient de RL Career+ par Jinxy, sous licence MIT.
+Cette licence ne couvre pas cette partie.

@@ -1,0 +1,40 @@
+{
+  "id": "training-coach",
+  "name": "Training coach",
+  "author": "Milan",
+  "version": "1.3.0",
+  "description": "Hire a training coach ($750 a week) on the Training page: training runs by itself every week and he fills empty slots with the players who will improve the most.",
+  "game": "0.2.0-beta.33",
+  "ui": [
+    "ui.js"
+  ],
+  "default": true,
+  "requires": [
+    "rlc-staff"
+  ],
+  "license": "All rights reserved (Milan)",
+  "url": "https://github.com/Dizuyte/RLCH-Addons-Milan",
+  "lang": {
+    "fr": {
+      "No scout": "Pas de scout",
+      "Standard scout": "Scout standard",
+      "Good scout": "Bon scout",
+      "Elite scout": "Scout d'élite",
+      "+{n}% speed": "+{n} % de vitesse",
+      "Base speed": "Vitesse de base",
+      "{money} a week": "{money} par semaine",
+      "Starts training on his own as soon as it is ready and fills empty slots with the players who will improve the most.": "Lance l'entraînement tout seul dès qu'il est prêt et remplit les créneaux vides avec les joueurs qui vont le plus progresser.",
+      "Last session: {date}.": "Dernière séance : {date}.",
+      "Let him go": "Le renvoyer",
+      "Training coach": "Coach d'entraînement",
+      "Hire a coach and training runs by itself every week: no need to stop time.": "Engage un coach et l'entraînement se lance tout seul chaque semaine : plus besoin d'arrêter le temps.",
+      "Hire": "Engager",
+      "Could not do that.": "Impossible de faire ça.",
+      "Error: {message}": "Erreur : {message}",
+      "Training coach hired": "Coach d'entraînement engagé",
+      "Training coach let go": "Coach d'entraînement renvoyé",
+      "Scout is now level {n}": "Le scout passe niveau {n}",
+      "Scout let go": "Scout renvoyé"
+    }
+  }
+}

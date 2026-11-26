@@ -1,0 +1,25 @@
+Training coach - addon for RLC Hub+
+==================================
+Author: Milan   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
+
+EN
+--
+- Hire a training coach on the Training page ($750 a week).
+- Training then runs by itself every week as soon as it is ready: no need to stop time.
+- He fills the empty slots with the players who will improve the most (the most room before their ceiling).
+- Needs "RLC Enhancer staff (shared)", turned on with it.
+
+Install: put the "training-coach" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Training coach" on when you create a new career (the addons of a save can not be changed later).
+Also put the folder(s) rlc-staff (in the same zip) in the addons folder.
+
+FR
+--
+- Embauche un coach d'entrainement sur la page Entrainement (750 $ par semaine).
+- L'entrainement se lance alors tout seul chaque semaine des qu'il est pret : plus besoin d'arreter le temps.
+- Il remplit les places vides avec les joueurs qui progresseront le plus (ceux qui ont le plus de marge avant leur plafond).
+- Il faut "RLC Enhancer staff (shared)", active avec lui.
+
+Installation : mets le dossier "training-coach" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Training coach" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Mets aussi le(s) dossier(s) rlc-staff (dans le meme zip) dans le dossier addons.
+
+License / Licence: All rights reserved (Milan)

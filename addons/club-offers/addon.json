@@ -1,0 +1,63 @@
+{
+  "id": "club-offers",
+  "name": "Club offers",
+  "author": "Milan",
+  "version": "1.3.0",
+  "description": "Other clubs offer you their job during the transfer windows, depending on your results; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers.",
+  "game": "0.2.0-beta.33",
+  "main": "main.js",
+  "ui": [
+    "ui.js"
+  ],
+  "default": true,
+  "legacyKeys": [
+    "rlcJobs"
+  ],
+  "license": "All rights reserved (Milan)",
+  "url": "https://github.com/Dizuyte/RLCH-Addons-Milan",
+  "lang": {
+    "fr": {
+      "Clubs want to give you a fresh start": "Des clubs veulent te relancer",
+      "You were sacked, but your career is not over.": "Tu as été viré, mais ta carrière n'est pas finie.",
+      "Pick your new club on the main screen.": "Choisis ton nouveau club sur l'écran principal.",
+      "{club} want you as their manager": "{club} te veut comme manager",
+      "{club} ({region}) are offering you the manager's job.": "{club} ({region}) te propose le poste de manager.",
+      "Transfer budget: {budget}. Wage budget: {wage} a week.": "Budget transferts : {budget}. Masse salariale : {wage} par semaine.",
+      "Open Club offers at the bottom right to accept or decline.": "Ouvre « Offres de clubs » en bas à droite pour accepter ou refuser.",
+      "You leave {old} to take charge of {club} ({region}).": "Tu quittes {old} pour prendre les commandes de {club} ({region}).",
+      "The board expect a top {target} finish.": "Le board attend une place dans le top {target}.",
+      "World-class club": "Club du top mondial",
+      "Big club": "Gros club",
+      "Mid-table club": "Club de milieu de tableau",
+      "Small club": "Petit club",
+      "Bottom-of-the-table club": "Club du bas de tableau",
+      "After your sacking, they are ready to give you a chance.": "Après ton licenciement, ils sont prêts à te donner ta chance.",
+      "Your season has impressed them: they want you in charge.": "Ta saison les a impressionnés : ils veulent que tu prennes les commandes.",
+      "Your results have caught their eye.": "Tes résultats leur ont tapé dans l'œil.",
+      "They think you can get their project going again.": "Ils pensent que tu peux relancer leur projet.",
+      "No career loaded.": "Aucune carrière chargée.",
+      "Only available in a manager career.": "Disponible seulement en carrière manager.",
+      "Finish the current match first.": "Termine d'abord le match en cours.",
+      "This offer no longer exists.": "Cette offre n'existe plus.",
+      "Club not found.": "Club introuvable.",
+      "{pos} of {n} in their region": "{pos} sur {n} dans sa région",
+      "Wage budget": "Masse salariale",
+      "{amount} a week": "{amount} par semaine",
+      "Expires {date}": "Expire le {date}",
+      "Starters: {names}": "Titulaires : {names}",
+      "Confirm: sign for {club}": "Confirmer : signer à {club}",
+      "Accept": "Accepter",
+      "Decline": "Refuser",
+      "Club offers": "Offres de clubs",
+      "Close": "Fermer",
+      "Clubs want you as their manager. If you move, your player comes with you.": "Des clubs te veulent comme manager. Si tu changes de club, ton joueur te suit.",
+      "Stay at {club}": "Rester à {club}",
+      "Club offers ({n})": "Offres de clubs ({n})",
+      "Bounce back elsewhere": "Rebondir ailleurs",
+      "These clubs near the bottom of the table are ready to give you a fresh start. Your player comes with you.": "Ces clubs du bas de tableau sont prêts à te relancer. Ton joueur te suit.",
+      "Welcome to {club}!": "Bienvenue à {club} !",
+      "That did not work.": "Ça n'a pas marché.",
+      "Error: {message}": "Erreur : {message}"
+    }
+  }
+}

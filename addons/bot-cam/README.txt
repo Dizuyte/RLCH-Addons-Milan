@@ -1,0 +1,25 @@
+Pro camera for the bots - addon for RLC Hub+
+===========================================
+Author: Milan   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
+
+EN
+--
+- When you watch a match from a bot's view in Rocket League, you get a pro-style camera instead of the default one: FOV 110, distance 270, height 100, angle -4, stiffness 0.45, swivel 4.7, transition 1.2.
+- Your own camera is never touched.
+- Needs BakkesMod: the rlcbotcam plugin is copied into BakkesMod and loaded when Rocket League starts, so start RL Career Hub+ before Rocket League (or restart Rocket League).
+- In saves without this addon the camera is turned off when the match starts.
+- To turn it off by hand: type rlc_botcam 0 in the BakkesMod console.
+
+Install: put the "bot-cam" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "Pro camera for the bots" on when you create a new career (the addons of a save can not be changed later).
+
+FR
+--
+- Quand tu regardes un match depuis la vue d'un bot dans Rocket League, tu as une camera de pro au lieu de celle par defaut : FOV 110, distance 270, hauteur 100, angle -4, rigidite 0.45, rotation 4.7, transition 1.2.
+- Ta propre camera n'est jamais modifiee.
+- BakkesMod obligatoire : le plugin rlcbotcam est copie dans BakkesMod et charge au lancement de Rocket League, donc lance RL Career Hub+ avant Rocket League (ou relance Rocket League).
+- Dans les saves sans cet addon, la camera est coupee au lancement du match.
+- Pour la couper a la main : tape rlc_botcam 0 dans la console BakkesMod.
+
+Installation : mets le dossier "bot-cam" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "Pro camera for the bots" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+
+License / Licence: All rights reserved (Milan)

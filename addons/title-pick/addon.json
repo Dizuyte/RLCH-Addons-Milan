@@ -1,0 +1,44 @@
+{
+  "id": "title-pick",
+  "name": "In-game title pick",
+  "author": "Jinxy",
+  "version": "1.3.0",
+  "description": "Choose which title each player of your club (and your own player) shows above his car in Rocket League, with a live scoreboard preview.",
+  "game": "0.2.0-beta.33",
+  "main": "main.js",
+  "ui": [
+    "ui.js"
+  ],
+  "default": true,
+  "legacyKeys": [
+    "rlcTitlePicks"
+  ],
+  "license": "From RL Career+ by Jinxy (MIT), ported to RLC Hub+ by Milan",
+  "url": "https://github.com/jinxy6/RL-Career-Plus",
+  "lang": {
+    "fr": {
+      "Assists (scoreboard)": "Passes D.",
+      "Auto ({title})": "Auto ({title})",
+      "Back to the automatic title": "Retour au titre automatique",
+      "Earned in your career": "Débloqués pendant ta carrière",
+      "Error: {message}": "Erreur : {message}",
+      "Free agent": "Agent libre",
+      "Goals (scoreboard)": "Buts",
+      "In-game title": "Titre en jeu",
+      "In-game title & live preview": "Titre en jeu & aperçu",
+      "No title earned yet": "Aucun titre débloqué",
+      "Ping (scoreboard)": "Ping",
+      "Saves (scoreboard)": "Arrêts",
+      "Score (scoreboard)": "Score",
+      "Shots (scoreboard)": "Tirs",
+      "Shown above his car in Rocket League.": "Affiché au-dessus de sa voiture dans Rocket League.",
+      "Shown above your car in Rocket League.": "Affiché au-dessus de ta voiture dans Rocket League.",
+      "Title saved: it shows from the next match": "Titre enregistré : il s'affiche dès le prochain match",
+      "Win an Open, a Major or the Worlds to unlock titles.": "Gagne un Open, un Major ou les Worlds pour débloquer des titres.",
+      "best title": "meilleur titre",
+      "{n} earned in this career": "{n} débloqué(s) dans cette carrière",
+      "In-game title pick": "Choix du titre in-game",
+      "Choose which title each player of your club (and your own player) shows above his car in Rocket League, with a live scoreboard preview.": "Choisis le titre que chaque joueur de ton club (et ton propre joueur) affiche au-dessus de sa voiture dans Rocket League, avec un aperçu du scoreboard."
+    }
+  }
+}

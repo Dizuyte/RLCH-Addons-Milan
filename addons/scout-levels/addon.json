@@ -1,0 +1,41 @@
+{
+  "id": "scout-levels",
+  "name": "Scout levels",
+  "author": "Milan",
+  "version": "1.3.0",
+  "description": "Scouts have levels 1 to 3 (wage and speed) that you choose in the Scouting window; new careers start with no scout.",
+  "game": "0.2.0-beta.33",
+  "ui": [
+    "ui.js"
+  ],
+  "default": true,
+  "requires": [
+    "rlc-staff"
+  ],
+  "license": "All rights reserved (Milan)",
+  "url": "https://github.com/Dizuyte/RLCH-Addons-Milan",
+  "lang": {
+    "fr": {
+      "No scout": "Pas de scout",
+      "Standard scout": "Scout standard",
+      "Good scout": "Bon scout",
+      "Elite scout": "Scout d'élite",
+      "+{n}% speed": "+{n} % de vitesse",
+      "Base speed": "Vitesse de base",
+      "Lv. {n}": "Niv. {n}",
+      "{money}/wk": "{money}/sem.",
+      "free": "gratuit",
+      "Empty seat": "Poste vide",
+      "watching {name}": "observe {name}",
+      "No scout hired": "Aucun scout engagé",
+      "Your scouts": "Tes scouts",
+      "Level 2 scouts work 20% faster, level 3 scouts 50% faster.": "Un scout niveau 2 travaille 20 % plus vite, un niveau 3 50 % plus vite.",
+      "Could not do that.": "Impossible de faire ça.",
+      "Error: {message}": "Erreur : {message}",
+      "Training coach hired": "Coach d'entraînement engagé",
+      "Training coach let go": "Coach d'entraînement renvoyé",
+      "Scout is now level {n}": "Le scout passe niveau {n}",
+      "Scout let go": "Scout renvoyé"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+In-game title pick - addon for RLC Hub+
+======================================
+Author: Jinxy   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
+
+EN
+--
+- In the profile of a player of your club (or of your own player), choose which of his titles shows above his car in Rocket League.
+- A live scoreboard preview shows the title with its real in-game glow (blue for RLCS, gold for the big events). "Auto" keeps the game's choice.
+- From RL Career+ by Jinxy (MIT license), https://github.com/jinxy6/RL-Career-Plus. Ported to RLC Hub+ by Milan.
+
+Install: put the "title-pick" folder in Documents\RL Career Hub+\addons, restart RL Career Hub+, then turn "In-game title pick" on when you create a new career (the addons of a save can not be changed later).
+
+FR
+--
+- Dans la fiche d'un joueur de ton club (ou de ton propre joueur), choisis le titre affiche au-dessus de sa voiture dans Rocket League.
+- Un apercu du scoreboard montre le titre avec sa vraie lueur en jeu (bleue pour les RLCS, doree pour les grands evenements). "Auto" garde le choix du jeu.
+- Tire de RL Career+ par Jinxy (licence MIT), https://github.com/jinxy6/RL-Career-Plus. Porte sur RLC Hub+ par Milan.
+
+Installation : mets le dossier "title-pick" dans Documents\RL Career Hub+\addons, relance RL Career Hub+, puis active "In-game title pick" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+
+License / Licence: From RL Career+ by Jinxy (MIT), ported to RLC Hub+ by Milan

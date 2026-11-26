@@ -1,0 +1,33 @@
+{
+  "id": "start-budget",
+  "name": "Starting transfer budget",
+  "author": "Milan",
+  "version": "1.3.0",
+  "description": "On the new-career screen, choose the club's transfer budget at the start: the club's own, $250K, $1M, $3M or any amount.",
+  "game": "0.2.0-beta.33",
+  "main": "main.js",
+  "ui": [
+    "ui.js"
+  ],
+  "default": true,
+  "license": "All rights reserved (Milan)",
+  "url": "https://github.com/Dizuyte/RLCH-Addons-Milan",
+  "lang": {
+    "fr": {
+      "The club keeps its usual transfer budget.": "Le club garde son budget transferts habituel.",
+      "Type an amount, for example 1500000, 750K or 2.5M.": "Tape un montant, par exemple 1500000, 750K ou 2.5M.",
+      "Transfer budget at the start: {amount}.": "Budget transferts au départ : {amount}.",
+      "Starting transfer budget": "Budget transferts de départ",
+      "e.g. 1.5M": "ex : 1.5M",
+      "Invalid budget amount. Examples: 1500000, 750K, 2.5M": "Montant de budget invalide. Exemples : 1500000, 750K, 2.5M",
+      "Club's own": "Celui du club",
+      "Usual budget": "Budget normal",
+      "Small": "Petit",
+      "Mid": "Moyen",
+      "Big": "Gros",
+      "free": "gratuit",
+      "Custom": "Libre",
+      "Any amount": "Montant au choix"
+    }
+  }
+}
