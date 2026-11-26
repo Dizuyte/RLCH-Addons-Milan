@@ -44,6 +44,12 @@
       "</div></div>"
     );
   }
+  function repLine(c) {
+    var r = c && c.rlcJobs && c.rlcJobs.rep, v = r && r.value;
+    if (v == null) return "";
+    var lv = v >= 0.9 ? "World-class" : v >= 0.7 ? "Big club" : v >= 0.4 ? "Mid-table" : v >= 0.2 ? "Small club" : "Bottom of the table";
+    return '<div style="opacity:.7;font-size:13px;margin-top:4px">' + esc(tl("Your reputation as a manager: {level}", { level: tl(lv) })) + "</div>";
+  }
   function modalHtml() {
     var c = career(), list = offers(), me = c ? (c.teams || []).find(function (t) { return t.id === c.userTeamId; }) : null;
     return (
@@ -52,6 +58,7 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="rlc-jobs-title" style="margin:0;font-size:20px">' + esc(tl("Club offers")) + "</h2>" +
       '<button class="btn" data-rlc-close="1" aria-label="' + esc(tl("Close")) + '">✕</button></div>' +
       '<div style="opacity:.7;font-size:13px;margin-top:4px">' + esc(tl("Clubs want you as their manager. If you move, your player comes with you.")) + "</div>" +
+      repLine(c) +
       list.map(function (o) { return offerCard(o, false); }).join("") +
       '<button class="btn" style="width:100%;margin-top:6px" data-rlc-decline-all="1">' + esc(tl("Stay at {club}", { club: me ? me.name : "" })) + "</button>" +
       "</div></div>"

@@ -2,8 +2,8 @@
   "id": "club-offers",
   "name": "Club offers",
   "author": "Milan",
-  "version": "1.3.0",
-  "description": "Other clubs offer you their job during the transfer windows, depending on your results; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers.",
+  "version": "1.3.1",
+  "description": "Other clubs offer you their job during the transfer windows, depending on your reputation as a manager (built over several seasons); get sacked and the bottom clubs give you a new start. Accept or decline from Club offers.",
   "game": "0.2.0-beta.33",
   "main": "main.js",
   "ui": [
@@ -57,7 +57,11 @@
       "These clubs near the bottom of the table are ready to give you a fresh start. Your player comes with you.": "Ces clubs du bas de tableau sont prêts à te relancer. Ton joueur te suit.",
       "Welcome to {club}!": "Bienvenue à {club} !",
       "That did not work.": "Ça n'a pas marché.",
-      "Error: {message}": "Erreur : {message}"
+      "Error: {message}": "Erreur : {message}",
+      "Your reputation as a manager: {level}": "Ta réputation de coach : {level}",
+      "World-class": "Top mondial",
+      "Mid-table": "Milieu de tableau",
+      "Bottom of the table": "Bas de tableau"
     }
   }
 }

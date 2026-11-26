@@ -103,13 +103,86 @@ module.exports = function (hub) {
     }
     return list;
   }
+  // --- Reputation du manager (0..1, meme echelle que la force mondiale des clubs) : sur plusieurs saisons.
+  //     Finir k-ieme de sa region = valoir le k-ieme club le plus fort de cette region (une 2e place en OCE
+  //     pese donc moins qu'une 2e place en EU). Majors et Worlds ajoutent un bonus, gagner en ajoute beaucoup.
+  const TIERS = [0.2, 0.4, 0.7, 0.9]; // bas de tableau / petit / milieu / gros / world-class
+  const tierOf = (pct) => TIERS.filter((x) => pct >= x).length;
+  function repOf(state) {
+    const jobs = jobsOf(state);
+    if (!jobs.rep) jobs.rep = { value: null, season: state.season, cur: null, curDate: null, bigWin: null, champs: [] };
+    return jobs.rep;
+  }
+  function userFixtureProgress(state) {
+    const mine = (state.fixtures || []).filter((f) => f && isUserFixture(state, f));
+    return mine.length ? mine.filter((f) => f.played).length / mine.length : 0;
+  }
+  function seasonScore(state, all) {
+    const me = teamById(state, state.userTeamId);
+    if (!me) return null;
+    const rk = regionRank(state, me);
+    const regionRows = all.filter((r) => r.team.region === me.region).sort((a, b) => b.pct - a.pct);
+    if (!regionRows.length) return null;
+    const k = Math.max(0, Math.min(regionRows.length - 1, Math.round(((rk.pos - 1) / Math.max(1, rk.n - 1)) * (regionRows.length - 1))));
+    let s = regionRows[k].pct;
+    let target = Number(state.boardTarget) || 0;
+    if (target && rk.pos < target) s += Math.min(0.03, 0.01 * (target - rk.pos));
+    let opens = 0;
+    for (const e of state.events || []) {
+      if (!e) continue;
+      const won = e.stage === "done" && e.championId === me.id;
+      const went = Array.isArray(e.field) && e.field.indexOf(me.id) >= 0;
+      if (e.kind === "worlds") s += won ? 0.25 : went ? 0.04 : 0;
+      else if (e.kind === "major") s += won ? 0.15 : went ? 0.015 : 0;
+      else if (won) opens++;
+    }
+    s += Math.min(0.03, 0.01 * opens);
+    return Math.max(0, Math.min(1, s));
+  }
+  // Mise a jour (au plus une fois par semaine, et a chaque mercato) : score de la saison en cours,
+  // passage d'une saison a l'autre, champions de Major/Worlds (ils ne cherchent pas de coach).
+  function updateRep(state, force) {
+    const rep = repOf(state);
+    const me = teamById(state, state.userTeamId);
+    if (!me) return rep;
+    if (rep.season !== state.season) {
+      if (rep.cur != null && rep.value != null) rep.value = 0.5 * rep.value + 0.5 * rep.cur;
+      rep.season = state.season;
+      rep.cur = null;
+      rep.curDate = null;
+    }
+    if (!force && rep.curDate && daysBetween(rep.curDate, state.currentDate) < 7) return rep;
+    const all = strengthTable(state);
+    const mine = all.find((r) => r.team.id === me.id);
+    if (rep.value == null) rep.value = mine ? mine.pct : 0.5;
+    for (const e of state.events || []) {
+      if (!e || e.stage !== "done" || e.championId == null || (e.kind !== "major" && e.kind !== "worlds")) continue;
+      if (!rep.champs.some((c) => c.id === e.championId && c.s === state.season)) rep.champs.push({ id: e.championId, s: state.season });
+      if (e.championId === me.id) rep.bigWin = state.season;
+    }
+    rep.champs = rep.champs.filter((c) => state.season - c.s <= 1);
+    if (userFixtureProgress(state) > 0) rep.cur = seasonScore(state, all);
+    rep.curDate = state.currentDate;
+    return rep;
+  }
+  // reputation utilisee pour un mercato : saisons passees + saison en cours selon ce qui a ete joue
+  function liveRep(state) {
+    const rep = updateRep(state, true);
+    const w = Math.min(0.6, userFixtureProgress(state));
+    return rep.cur == null ? rep.value : rep.value * (1 - w) + rep.cur * w;
+  }
+  function repLabel(v) { return label(v == null ? 0.5 : v); }
   // --- Mercato : on planifie les offres, puis elles arrivent une par une.
   function planWindow(state, w) {
     const me = teamById(state, state.userTeamId);
     const rand = makeRand(nameSeed("rlc-plan:" + state.currentDate + ":" + (me ? me.id : 0)));
     const perf = performance(state);
+    const rep = liveRep(state);
+    const mine = strengthTable(state).find((r) => r.team.id === (me && me.id));
     let count = perf >= 0.6 ? 3 : perf >= 0.15 ? 2 : perf >= -0.3 ? 1 : 0;
+    if (mine && rep < mine.pct - 0.1) count -= 1; // ta reputation est en dessous de ton club : peu de monde t'appelle
     if (count > 0 && rand() < 0.2) count -= 1;
+    count = Math.max(0, count);
     const len = Math.max(4, w.closesOn ? daysBetween(state.currentDate, w.closesOn) : OFFSEASON_LEN);
     const dates = [];
     for (let i = 0; i < count; i++) {
@@ -118,7 +191,18 @@ module.exports = function (hub) {
       dates.push(addDays(state.currentDate, off));
     }
     dates.sort();
-    return { dates, released: 0, perf, closesOn: w.closesOn || addDays(state.currentDate, len) };
+    return { dates, released: 0, perf, rep, closesOn: w.closesOn || addDays(state.currentDate, len) };
+  }
+  // Clubs possibles : au plus un palier au-dessus du tien (world-class seulement apres un Major ou des Worlds
+  // gagnes cette saison ou la precedente), pas beaucoup plus petits que le tien, pas les champions de Major/Worlds.
+  function candidates(state, all, mine, rep) {
+    const r = repOf(state);
+    const myTier = tierOf(mine ? mine.pct : 0.5);
+    let maxTier = Math.min(4, myTier + 1);
+    if (!(r.bigWin != null && state.season - r.bigWin <= 1)) maxTier = Math.min(maxTier, 3);
+    const champs = new Set((r.champs || []).map((c) => c.id));
+    const floor = (mine ? mine.pct : 0.5) - 0.15;
+    return all.filter((x) => x.team.id !== state.userTeamId && !champs.has(x.team.id) && tierOf(x.pct) <= maxTier && x.pct >= floor);
   }
   function releaseOffer(state, jobs) {
     const plan = jobs.plan;
@@ -127,13 +211,15 @@ module.exports = function (hub) {
     const rand = makeRand(nameSeed("rlc-offer:" + state.currentDate + ":" + me.id + ":" + plan.released));
     const all = strengthTable(state);
     const mine = all.find((r) => r.team.id === me.id);
-    const rows = all.filter((r) => r.team.id !== me.id);
-    const target = Math.max(0, Math.min(1, (mine ? mine.pct : 0.5) + 0.35 * plan.perf + 0.05));
+    const rep = plan.rep != null ? plan.rep : liveRep(state);
+    const rows = candidates(state, all, mine, rep);
+    const target = Math.max(0, Math.min(1, rep + (rand() - 0.5) * 0.1));
     const taken = new Set(jobs.offers.map((o) => o.clubId).concat(plan.offered || []));
     let r = null;
-    for (let w = 0.1; w <= 1.01 && !r; w += 0.1) r = pickOne(rand, rows.filter((x) => Math.abs(x.pct - target) <= w), taken);
+    for (let w = 0.05; w <= 0.301 && !r; w += 0.05) r = pickOne(rand, rows.filter((x) => Math.abs(x.pct - target) <= w), taken);
     if (!r) return null;
-    const why = plan.perf >= 0.6 ? "Your season has impressed them: they want you in charge." : plan.perf >= 0.15 ? "Your results have caught their eye." : "They think you can get their project going again.";
+    const up = mine ? r.pct - mine.pct : 0;
+    const why = up > 0.1 ? "Your season has impressed them: they want you in charge." : up > -0.05 ? "Your results have caught their eye." : "They think you can get their project going again.";
     let expires = addDays(state.currentDate, OFFER_DAYS_MIN + Math.floor(rand() * (OFFER_DAYS_MAX - OFFER_DAYS_MIN + 1)));
     if (plan.closesOn && cmpDate(expires, plan.closesOn) > 0) expires = plan.closesOn;
     const offer = makeOffer(state, r, jobs, why, expires);
@@ -159,6 +245,7 @@ module.exports = function (hub) {
       return;
     }
     jobs.sackDone = false;
+    try { updateRep(state, false); } catch (e) { console.error("[rlc-mod] rep", e); }
     let w = null;
     try { w = transferWindow(state); } catch (e) { return; }
     if (!w || !w.open || tooEarly(state)) {
@@ -306,7 +393,7 @@ module.exports = function (hub) {
     try { tick(state); } catch (e) { console.error("[rlc-mod] jobs", e); }
     return res;
   };
-  module.exports.rlcJobs = { tick, accept, decline, performance, sackOffers, tooEarly, redrawRegionalEvents, repairRegionSwap };
+  module.exports.rlcJobs = { tick, accept, decline, performance, liveRep, updateRep, seasonScore, strengthTable, repLabel, sackOffers, tooEarly, redrawRegionalEvents, repairRegionSwap };
 })();
   }
 
