@@ -5,6 +5,9 @@
   "version": "1.3.0",
   "description": "Hire a training coach ($750 a week) on the Training page: training runs by itself every week and he fills empty slots with the players who will improve the most.",
   "game": "0.2.0-beta.35",
+  "careers": [
+    "manager"
+  ],
   "ui": [
     "ui.js"
   ],

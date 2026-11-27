@@ -5,6 +5,9 @@
   "version": "1.3.0",
   "description": "A big red warning when a player you send to the media would miss an Open, a Major, the Worlds, a 1v1/2v2 event or a league match; accepting needs a second click.",
   "game": "0.2.0-beta.35",
+  "careers": [
+    "manager"
+  ],
   "ui": [
     "ui.js"
   ],

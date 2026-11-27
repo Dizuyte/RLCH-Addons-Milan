@@ -151,7 +151,9 @@
       var html = prevTop.apply(this, arguments);
       try {
         var btn = '<button class="' + (tab === "archives" ? "active" : "") + '" data-action="tab" data-tab="archives">' + tl("Archives") + "</button>";
-        var i = html.indexOf('data-tab="inbox"');
+        // manager career: before the inbox; player career: before the agency; else before Setup
+        var i = -1, keys = ['data-tab="inbox"', 'data-tab="agency"', 'data-tab="setup"'];
+        for (var k = 0; k < keys.length && i < 0; k++) i = html.indexOf(keys[k]);
         if (i < 0) return html;
         var j = html.lastIndexOf("<button", i);
         return j < 0 ? html : html.slice(0, j) + btn + html.slice(j);

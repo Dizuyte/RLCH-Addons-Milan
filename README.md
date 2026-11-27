@@ -16,26 +16,26 @@ Each addon folder has its own `README.txt` (English + French) explaining what it
 
 ## The addons
 
-| Addon | Folder | Author | What it does | Needs |
-|---|---|---|---|---|
-| **Archives** | `archives` | Milan | Liquipedia-style Archives tab: every season, region and event of the save, the RLCS ranking and a page per team. | - |
-| **Pro camera for the bots** | `bot-cam` | Milan | When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RLC Hub Addon Manager before Rocket League. | - |
-| **Better betting** | `better-betting` | Milan | Combos in the Betting window (2 to 10 picks, the odds multiply), and the 1v1 / 2v2 / EWC matches of the other addons on the book. | - |
-| **Club business** | `club-business` | Milan | Office > Club business: a club store (V-Hive style) and a stream studio that bring money and followers every week, and a bootcamp facility other clubs of your region rent. | - |
-| **Club offers** | `club-offers` | Milan | Other clubs offer you their job during the transfer windows, depending on your reputation as a manager over several seasons; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers. | - |
-| **Esports World Cup** | `ewc` | Milan | The 3v3 Esports World Cup between Major 2 and the LCQ, like IRL: 15 invited clubs, an EWC Last Chance Qualifier, 2 GSL groups then playoffs, and the real $1,000,000 prize pool. | `rlc-events` |
-| **Facility rent** | `facility-rent` | Milan | Your biggest facility costs a rent of 1.5% of its price every month, shown on each facility card. | `rlc-staff` |
-| **Media offers warning** | `media-warning` | Milan | A big red warning when a player you send to the media would miss an Open, a Major, the Worlds, a 1v1/2v2 event or a league match; accepting needs a second click. | `rlc-staff` |
-| **Monthly expenses mail** | `monthly-expenses` | Milan | On the 1st of every month, the club accountant mails what the club paid: wages, coach, scouts, rent. | `rlc-staff` |
-| **Multiple World Champion title** | `multi-world-champion` | Milan | A player who won the 3v3 Worlds several times shows "2x RLCS World Champion", "3x..." above his car. | - |
-| **My career** | `my-career` | Milan | Office > My career: your clubs, dates, why you left, titles and ranking season by season. The save takes the name of your current club when you change club. | - |
-| **Pro presets** | `pro-presets` | Matiyo | Every bot drives with one of its pro player's real presets: car, decal, wheels, boost, trail, goal explosion and paints, from ~78,000 pro replays (RLCareerProPresets by Matiyo). Settings in config.json. | - |
-| **RLCS 1v1 & 2v2** | `rlcs-1v1-2v2` | Milan | RLCS 1v1 and 2v2 Opens in every region and 1v1/2v2 World Championships with 8 entries (every region represented), with players you pick in your squad, their own titles and board targets. | `rlc-events` |
-| **Scout levels** | `scout-levels` | Milan | Scouts have levels 1 to 3 (wage and speed) that you choose in the Scouting window; new careers start with no scout. | `rlc-staff` |
-| **Starting transfer budget** | `start-budget` | Milan | On the new-career screen, choose the club's transfer budget at the start: the club's own, $250K, $1M, $3M or any amount. | - |
-| **In-game title pick** | `title-pick` | Jinxy | Choose which title each player of your club (and your own player) shows above his car in Rocket League, with a live scoreboard preview. | - |
-| **Training coach** | `training-coach` | Milan | Hire a training coach ($750 a week) on the Training page: training runs by itself every week and he fills empty slots with the players who will improve the most. | `rlc-staff` |
-| **World editor: automatic replacement** | `world-editor-autosub` | Milan | In the World editor, moving a player who already has a club makes the AI fill the hole he leaves with the closest free agent or pro. | - |
+| Addon | Folder | Author | What it does | Needs | Career |
+|---|---|---|---|---|---|
+| **Archives** | `archives` | Milan | Liquipedia-style Archives tab: every season, region and event of the save, the RLCS ranking and a page per team. | - | Manager & player |
+| **Pro camera for the bots** | `bot-cam` | Milan | When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RLC Hub Addon Manager before Rocket League. | - | Manager & player |
+| **Better betting** | `better-betting` | Milan | Combos in the Betting window (2 to 10 picks, the odds multiply), and the 1v1 / 2v2 / EWC matches of the other addons on the book. | - | Manager |
+| **Club business** | `club-business` | Milan | Office > Club business: a club store (V-Hive style) and a stream studio that bring money and followers every week, and a bootcamp facility other clubs of your region rent. | - | Manager |
+| **Club offers** | `club-offers` | Milan | Other clubs offer you their job during the transfer windows, depending on your reputation as a manager over several seasons; get sacked and the bottom clubs give you a new start. Accept or decline from Club offers. | - | Manager |
+| **Esports World Cup** | `ewc` | Milan | The 3v3 Esports World Cup between Major 2 and the LCQ, like IRL: 15 invited clubs, an EWC Last Chance Qualifier, 2 GSL groups then playoffs, and the real $1,000,000 prize pool. | `rlc-events` | Manager |
+| **Facility rent** | `facility-rent` | Milan | Your biggest facility costs a rent of 1.5% of its price every month, shown on each facility card. | `rlc-staff` | Manager |
+| **Media offers warning** | `media-warning` | Milan | A big red warning when a player you send to the media would miss an Open, a Major, the Worlds, a 1v1/2v2 event or a league match; accepting needs a second click. | `rlc-staff` | Manager |
+| **Monthly expenses mail** | `monthly-expenses` | Milan | On the 1st of every month, the club accountant mails what the club paid: wages, coach, scouts, rent. | `rlc-staff` | Manager |
+| **Multiple World Champion title** | `multi-world-champion` | Milan | A player who won the 3v3 Worlds several times shows "2x RLCS World Champion", "3x..." above his car. | - | Manager & player |
+| **My career** | `my-career` | Milan | Office > My career: your clubs, dates, why you left, titles and ranking season by season. The save takes the name of your current club when you change club. | - | Manager |
+| **Pro presets** | `pro-presets` | Matiyo | Every bot drives with one of its pro player's real presets: car, decal, wheels, boost, trail, goal explosion and paints, from ~78,000 pro replays (RLCareerProPresets by Matiyo). Settings in config.json. | - | Manager & player |
+| **RLCS 1v1 & 2v2** | `rlcs-1v1-2v2` | Milan | RLCS 1v1 and 2v2 Opens in every region and 1v1/2v2 World Championships with 8 entries (every region represented), with players you pick in your squad, their own titles and board targets. | `rlc-events` | Manager |
+| **Scout levels** | `scout-levels` | Milan | Scouts have levels 1 to 3 (wage and speed) that you choose in the Scouting window; new careers start with no scout. | `rlc-staff` | Manager |
+| **Starting transfer budget** | `start-budget` | Milan | On the new-career screen, choose the club's transfer budget at the start: the club's own, $250K, $1M, $3M or any amount. | - | Manager |
+| **In-game title pick** | `title-pick` | Jinxy | Choose which title each player of your club (and your own player) shows above his car in Rocket League, with a live scoreboard preview. | - | Manager & player |
+| **Training coach** | `training-coach` | Milan | Hire a training coach ($750 a week) on the Training page: training runs by itself every week and he fills empty slots with the players who will improve the most. | `rlc-staff` | Manager |
+| **World editor: automatic replacement** | `world-editor-autosub` | Milan | In the World editor, moving a player who already has a club makes the AI fill the hole he leaves with the closest free agent or pro. | - | Manager & player |
 
 Shared libraries (not shown in the picker, turned on by the addons that need them; keep their folders):
 

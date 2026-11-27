@@ -5,6 +5,9 @@
   "version": "1.3.0",
   "description": "On the 1st of every month, the club accountant mails what the club paid: wages, coach, scouts, rent.",
   "game": "0.2.0-beta.35",
+  "careers": [
+    "manager"
+  ],
   "ui": [
     "ui.js"
   ],

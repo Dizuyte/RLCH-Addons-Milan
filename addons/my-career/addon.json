@@ -5,6 +5,9 @@
   "version": "1.3.0",
   "description": "Office > My career: your clubs, dates, why you left, titles and ranking season by season. The save takes the name of your current club when you change club.",
   "game": "0.2.0-beta.35",
+  "careers": [
+    "manager"
+  ],
   "main": "main.js",
   "ui": [
     "ui.js"
