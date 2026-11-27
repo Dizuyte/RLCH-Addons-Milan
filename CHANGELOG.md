@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.0
+
+- For RL Career Hub **0.2.0-beta.35** (and .34), with RLC Hub Addon Manager **v1.1**.
+- Every addon says if it works in manager and/or player careers (`careers`); the manager greys out the others.
+- **Better betting** (new): combos of 2 to 10 picks, and bets on the 1v1 / 2v2 / EWC matches.
+- **RLCS 1v1 & 2v2**: turns off the game's own 1v1/2v2 (new in beta.34) in the save, these ones run instead.
+- **Club offers**: offers depend on your reputation as a manager over several seasons; at most one level above
+  your club, world-class clubs only after a Major or Worlds win, champions do not look for a manager.
+- **rlc-events**: with Better betting, brackets are drawn the day before an event.
+- **Archives**: the RLCS ranking has its card background again; the tab also shows in player careers.
+
 ## v1.3.0
 
 - First version as RLC Hub Addon Manager addons: every feature of RLC Enhancer v1.3, one addon each (19 folders, 2 of them shared
