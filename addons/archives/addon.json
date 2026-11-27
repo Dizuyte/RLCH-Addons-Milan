@@ -4,7 +4,7 @@
   "author": "Milan",
   "version": "1.3.0",
   "description": "Liquipedia-style Archives tab: every season, region and event of the save, the RLCS ranking and a page per team.",
-  "game": "0.2.0-beta.33",
+  "game": "0.2.0-beta.34",
   "main": "main.js",
   "ui": [
     "ui.js"

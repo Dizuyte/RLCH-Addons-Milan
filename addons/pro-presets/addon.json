@@ -4,7 +4,7 @@
   "author": "Matiyo",
   "version": "1.3.0",
   "description": "Every bot drives with one of its pro player's real presets: car, decal, wheels, boost, trail, goal explosion and paints, from ~78,000 pro replays (RLCareerProPresets by Matiyo). Settings in config.json.",
-  "game": "0.2.0-beta.33",
+  "game": "0.2.0-beta.34",
   "main": "main.js",
   "default": true,
   "license": "Addon: all rights reserved (Milan). RLCareerProPresets: MIT (Matiyo), see LICENSE and NOTICE.txt",

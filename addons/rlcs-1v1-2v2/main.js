@@ -54,4 +54,32 @@ module.exports = function (hub) {
   }
   const engine = hub.engine;
   hub.action("picks", (picks, state) => ({ rlc: engine.rlcModes.setPicks(state, picks || {}) }));
+
+  // RL Career Hub 0.2.0-beta.34 has its own 1v1/2v2 ("duels"). In a save with this addon, they are turned off
+  // and Milan's 1v1/2v2 Opens and Worlds run instead.
+  function dropNativeDuels(state) {
+    const d = state && state.duels;
+    if (!d || !Array.isArray(d.events) || !d.events.length) return;
+    const ids = new Set(d.events.map((e) => e && e.id));
+    const isDuel = (f) => f && f.duelId != null && (ids.has(f.duelId) || true);
+    if (Array.isArray(state.fixtures)) {
+      const drop = new Set(state.fixtures.filter((f) => isDuel(f) && !f.played).map((f) => f.id));
+      if (drop.size) {
+        state.fixtures = state.fixtures.filter((f) => !drop.has(f.id));
+        if (state.pendingMatch != null && drop.has(state.pendingMatch.fixtureId != null ? state.pendingMatch.fixtureId : state.pendingMatch)) state.pendingMatch = null;
+      }
+    }
+    d.events = [];
+    d.sides = [];
+    d.entries = {};
+    hub.log("native 1v1/2v2 turned off for this save (RLCS 1v1 & 2v2 runs instead)");
+  }
+  const noop = (name, value) => {
+    try { hub.replace("league", name, () => function () { return typeof value === "function" ? value.apply(this, arguments) : value; }); }
+    catch (e) { hub.log("duels: " + name + " not in this game version"); }
+  };
+  noop("scheduleDuels", function (state) { dropNativeDuels(state); });
+  noop("progressDuels", function (state) { dropNativeDuels(state); });
+  noop("duelsView", null);
+  noop("duelsDone", true);
 };

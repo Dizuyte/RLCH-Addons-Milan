@@ -4,7 +4,7 @@
   "author": "Milan",
   "version": "1.3.0",
   "description": "When you watch a match from a bot's view, you get a pro-style camera (FOV 110, distance 270, height 100, angle -4...). Needs BakkesMod. Start RLC Hub Addon Manager before Rocket League.",
-  "game": "0.2.0-beta.33",
+  "game": "0.2.0-beta.34",
   "main": "main.js",
   "default": true,
   "license": "All rights reserved (Milan)",

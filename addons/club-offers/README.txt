@@ -1,6 +1,6 @@
 Club offers - addon for RLC Hub Addon Manager
 ===============================
-Author: Milan   Version: 1.3.1   Game: RL Career Hub 0.2.0-beta.33
+Author: Milan   Version: 1.3.1   Game: RL Career Hub 0.2.0-beta.34
 
 EN
 --
@@ -12,7 +12,7 @@ EN
 - Accepting: you take charge of the new club with its budgets, board target and squad; if it is in another region, the regional Opens not started yet are drawn again so you play them.
 - Sacked: 3 clubs near the bottom of the table offer you a new start straight away.
 
-Install: put the "club-offers" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Club offers" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "club-offers" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Club offers" on when you create a new career (or add it to a save from the Setup tab).
 
 FR
 --
@@ -24,6 +24,6 @@ FR
 - Si tu acceptes : tu prends le nouveau club avec ses budgets, son objectif et son effectif ; s'il est dans une autre region, les Opens regionaux pas encore commences sont retires pour que tu les joues.
 - Si tu es vire : 3 clubs du bas de tableau te proposent tout de suite un nouveau depart.
 
-Installation : mets le dossier "club-offers" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Club offers" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "club-offers" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Club offers" en creant une nouvelle carriere (ou ajoute-le a une save depuis l'onglet Setup).
 
 License / Licence: All rights reserved (Milan)

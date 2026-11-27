@@ -1,6 +1,6 @@
 Pro camera for the bots - addon for RLC Hub Addon Manager
 ===========================================
-Author: Milan   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
+Author: Milan   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.34
 
 EN
 --
@@ -10,7 +10,7 @@ EN
 - In saves without this addon the camera is turned off when the match starts.
 - To turn it off by hand: type rlc_botcam 0 in the BakkesMod console.
 
-Install: put the "bot-cam" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Pro camera for the bots" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "bot-cam" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Pro camera for the bots" on when you create a new career (or add it to a save from the Setup tab).
 
 FR
 --
@@ -20,6 +20,6 @@ FR
 - Dans les saves sans cet addon, la camera est coupee au lancement du match.
 - Pour la couper a la main : tape rlc_botcam 0 dans la console BakkesMod.
 
-Installation : mets le dossier "bot-cam" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Pro camera for the bots" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "bot-cam" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Pro camera for the bots" en creant une nouvelle carriere (ou ajoute-le a une save depuis l'onglet Setup).
 
 License / Licence: All rights reserved (Milan)

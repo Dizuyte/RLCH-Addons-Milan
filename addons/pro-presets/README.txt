@@ -1,6 +1,6 @@
 Pro presets - addon for RLC Hub Addon Manager
 ===============================
-Author: Matiyo   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.33
+Author: Matiyo   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.34
 
 EN
 --
@@ -10,7 +10,7 @@ EN
 - Only in saves with this addon: in the other saves the bots keep the hub's usual cars.
 - Ported to RLC Hub Addon Manager by Milan.
 
-Install: put the "pro-presets" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Pro presets" on when you create a new career (the addons of a save can not be changed later).
+Install: put the "pro-presets" folder in Documents\RLC Hub Addon Manager\addons, restart RLC Hub Addon Manager, then turn "Pro presets" on when you create a new career (or add it to a save from the Setup tab).
 
 FR
 --
@@ -20,6 +20,6 @@ FR
 - Seulement dans les saves avec cet addon : dans les autres, les bots gardent les voitures habituelles du hub.
 - Porte sur RLC Hub Addon Manager par Milan.
 
-Installation : mets le dossier "pro-presets" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Pro presets" en creant une nouvelle carriere (les addons d'une save ne peuvent plus changer ensuite).
+Installation : mets le dossier "pro-presets" dans Documents\RLC Hub Addon Manager\addons, relance RLC Hub Addon Manager, puis active "Pro presets" en creant une nouvelle carriere (ou ajoute-le a une save depuis l'onglet Setup).
 
 License / Licence: Addon: all rights reserved (Milan). RLCareerProPresets: MIT (Matiyo), see LICENSE and NOTICE.txt
