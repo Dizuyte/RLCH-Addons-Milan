@@ -4,7 +4,7 @@
   "author": "Milan",
   "version": "1.3.1",
   "description": "Other clubs offer you their job during the transfer windows, depending on your reputation as a manager (built over several seasons); get sacked and the bottom clubs give you a new start. Accept or decline from Club offers.",
-  "game": "0.2.0-beta.34",
+  "game": "0.2.0-beta.35",
   "main": "main.js",
   "ui": [
     "ui.js"

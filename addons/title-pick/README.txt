@@ -1,6 +1,6 @@
 In-game title pick - addon for RLC Hub Addon Manager
 ======================================
-Author: Jinxy   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.34
+Author: Jinxy   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.35
 
 EN
 --

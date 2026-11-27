@@ -1,6 +1,6 @@
 Pro presets - addon for RLC Hub Addon Manager
 ===============================
-Author: Matiyo   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.34
+Author: Matiyo   Version: 1.3.0   Game: RL Career Hub 0.2.0-beta.35
 
 EN
 --

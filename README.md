@@ -1,7 +1,7 @@
 # RLCH Addons (Milan)
 
 Every feature of **RLC Enhancer**, as separate addons for **[RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager)**,
-the addon manager for RL Career Hub. By Milan (Dizuyte). Version **1.3.0**, for RL Career Hub **0.2.0-beta.34**.
+the addon manager for RL Career Hub. By Milan (Dizuyte). Version **1.3.0**, for RL Career Hub **0.2.0-beta.35**.
 
 Pick only what you want for each career: every addon is turned on or off for each save on the new-career screen.
 
