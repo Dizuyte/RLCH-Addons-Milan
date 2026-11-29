@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.0
+
+- **1v1 & 2v2 titles** (new, manager and player careers): the winners of the game's own 1v1 and 2v2 events (RL Career
+  Hub 0.2.0-beta.34+) get a title above their car: RLCS 1v1/2v2 World Champion and RLCS 1v1/2v2 Regional Champion.
+  Added to a save that is already going, the 1v1/2v2 already won get their titles too.
+
 ## v1.5.0
 
 - For RL Career Hub **0.2.0-beta.35**, with RLC Hub Addon Manager **v1.2** (v1.1 works too).
