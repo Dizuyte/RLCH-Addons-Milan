@@ -2,6 +2,7 @@
 
 ## v1.5.0
 
+- For RL Career Hub **0.2.0-beta.35**, with RLC Hub Addon Manager **v1.2** (v1.1 works too).
 - **RLCS 1v1 & 2v2** and **Esports World Cup** (rlc-events 1.4.0): your matches work like the game's 3v3 matches.
   - *Play match* / *Watch match* opens the match preview first: the pitch with 1, 2 or 3 players, your line-up and the
     opponent's, then Rocket League starts from there.
