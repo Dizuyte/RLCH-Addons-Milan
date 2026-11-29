@@ -4,6 +4,7 @@
 (function () {
   var rlcMod = {
     simRlcGame: function (all) { return hubPlus.call("rlc-events", "sim-game", { all: !!all }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); },
+    prepareRlcMatch: function () { return hubPlus.call("rlc-events", "prepare-match", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return r; }); },
     playRlcMatch: function () { return hubPlus.call("rlc-events", "play-match", null).then(function (r) { if (!r || !r.ok) throw new Error((r && r.error) || "RLC Hub Addon Manager"); return Object.assign({}, r.snapshot || S || {}, r.result || {}); }); }
   };
 ;/* ===== RLC ENHANCER (Claude) : RLCS 1v1 / 2v2 dans le calendrier ===== */
@@ -539,12 +540,52 @@
     return (c.fixtures || []).find(function (f) { return f.id === c.pendingMatch && f.rlcTemp; }) || null;
   }
   window.rlcPendingNow = pendingNow;
+  // une manche du tableau -> une manche du match du jeu (avec les feuilles de match si on les a)
+  function gameOf(g, meA) {
+    var sum = function (ls, k) { return (ls || []).reduce(function (s, l) { return s + (l[k] || 0); }, 0); };
+    var out = { homeGoals: meA ? g.a : g.b, awayGoals: meA ? g.b : g.a, homeScorers: (meA ? g.sa : g.sb) || [], awayScorers: (meA ? g.sb : g.sa) || [], overtime: !!g.ot };
+    var hl = meA ? g.la : g.lb, al = meA ? g.lb : g.la;
+    if (hl && al) { out.homeLines = hl; out.awayLines = al; out.homeShots = sum(hl, "shots"); out.awayShots = sum(al, "shots"); out.homeSaves = sum(hl, "saves"); out.awaySaves = sum(al, "saves"); if (g.you) out.you = g.you; }
+    return out;
+  }
+  // 1v1 / 2v2 : le temps d'un rendu, le match devient un "duel" du jeu (terrain a 1 ou 2, joueurs du tableau, noms des joueurs)
+  var DUEL_BASE = 970000000;
+  function asMatch(fx, fn) {
+    var c = C();
+    if (!c || !fx || !fx.rlcTemp) return fn();
+    var L = lookup(fx.rlcTemp);
+    if (!L || L.me < 0) return fn();
+    var meA = L.mt.a === L.me, mine = L.reg.field[L.me], opp = L.reg.field[meA ? L.mt.b : L.mt.a];
+    var mode = L.ev.mode === "1v1" ? 1 : L.ev.mode === "2v2" ? 2 : 3;
+    var undo = [];
+    var setKey = function (o, k, v) { var had = Object.prototype.hasOwnProperty.call(o, k), old = o[k]; undo.push(function () { if (had) o[k] = old; else delete o[k]; }); o[k] = v; };
+    try {
+      if (mode === 3) {
+        // EWC : le vrai 3v3 du jeu, avec les trois joueurs du tableau de chaque cote
+        if (!fx.played) {
+          setKey(S, "oppStarters", Object.assign({}, S.oppStarters || {}, (function () { var o = {}; o[fx.id] = opp.ids.slice(0, 3); return o; })()));
+        }
+      } else {
+        var home = teamById(fx.homeId), away = teamById(fx.awayId);
+        if (!home || !away) return fn();
+        var side = function (n, club, e, isMe) {
+          return Object.assign({}, club, { id: DUEL_BASE + n, duelSide: true, mode: mode, name: e.names.join(" & "), abbrev: club.abbrev, clubId: club.id, clubName: club.name, playerIds: e.ids.slice(), lineup: e.ids.slice(), entry: !!isMe });
+        };
+        var A = side(1, home, mine, true), B = side(2, away, opp, false);
+        setKey(c, "duels", Object.assign({}, c.duels || {}, { sides: ((c.duels && c.duels.sides) || []).filter(function (x) { return x.id !== A.id && x.id !== B.id; }).concat([A, B]) }));
+        setKey(fx, "duelId", -1); setKey(fx, "mode", mode); setKey(fx, "homeId", A.id); setKey(fx, "awayId", B.id);
+      }
+      var where = tl(L.ev.name);
+      setKey(S, "arenas", Object.assign({}, S.arenas || {}, (function () { var o = {}; o[fx.id] = Object.assign({}, (S.arenas || {})[fx.id] || {}, { name: where }); return o; })()));
+      return fn();
+    } finally { while (undo.length) { try { undo.pop()(); } catch (e) {} } }
+  }
+  // la feuille de fin de match d'une serie simulee (le match temporaire n'existe plus)
+  var RLC_FT = null;
   function pseudoFx() {
     var L = lookup(REF); if (!L) return null;
     var meA = L.mt.a === L.me, opp = L.reg.field[meA ? L.mt.b : L.mt.a];
-    var games = (L.mt.games || []).map(function (g) {
-      return { homeGoals: meA ? g.a : g.b, awayGoals: meA ? g.b : g.a, homeScorers: (meA ? g.sa : g.sb) || [], awayScorers: (meA ? g.sb : g.sa) || [], overtime: !!g.ot };
-    });
+    var games = (L.mt.games || []).map(function (g) { return gameOf(g, meA); });
     return {
       id: 900000 + L.ev.id * 1000 + L.ref.r * 50 + L.ref.i, rlc: true, homeId: C().userTeamId, awayId: opp.teamId, bestOf: L.mt.bo, games: games,
       played: !!L.mt.played, homeWins: (meA ? L.mt.wa : L.mt.wb) || 0, awayWins: (meA ? L.mt.wb : L.mt.wa) || 0, date: C().currentDate,
@@ -647,9 +688,16 @@
     };
     var prevFT = fullTimeHtml;
     fullTimeHtml = function () {
-      var html = prevFT.apply(this, arguments);
+      var self = this, args = arguments, c = C(), html;
+      var own = c && (c.fixtures || []).find(function (f) { return f.id === ftFx; });
+      var extra = !own && RLC_FT && RLC_FT.id === ftFx ? RLC_FT : null;
+      if (extra) c.fixtures.push(extra);
       try {
-        var fx = (C().fixtures || []).find(function (f) { return f.id === ftFx; });
+        var cur = own || extra;
+        html = cur && cur.rlcTemp ? asMatch(cur, function () { return prevFT.apply(self, args); }) : prevFT.apply(self, args);
+      } finally { if (extra) { var k = c.fixtures.indexOf(extra); if (k >= 0) c.fixtures.splice(k, 1); } }
+      try {
+        var fx = own || extra;
         if (fx && fx.rlcTemp && fx.rlcNames) {
           var swap = function (h, side, names, club) {
             var re = new RegExp('(<div class="ft-club ft-club-' + side + '">[\\s\\S]*?<div class="ft-club-name">)[^<]*(</div>)');
@@ -661,6 +709,18 @@
         }
       } catch (e) {}
       return html;
+    };
+    // avant-match : terrain a 1 / 2 / 3 et compos du tableau, comme un match 3v3
+    var prevMP = matchPreviewHtml;
+    matchPreviewHtml = function () {
+      var self = this, args = arguments;
+      try {
+        var fx = previewFixture();
+        if (fx && fx.rlcTemp) {
+          return asMatch(fx, function () { return prevMP.apply(self, args); });
+        }
+      } catch (e) { console.error("[hub+] preview", e); }
+      return prevMP.apply(self, args);
     };
     // ecran de chargement / match en cours : noms des joueurs
     var prevMS = matchScreenHtml;
@@ -713,15 +773,18 @@
     if (!el) return;
     var act = el.dataset.action;
     if (act === "rlc-play") {
+      // comme un match 3v3 : la fenetre "Avant-match" (terrain, compos) puis Jouer / Regarder lance Rocket League
       ev.preventDefault(); ev.stopPropagation();
       (async function () {
         try {
-          bigList = null; try { closeModal(); } catch (e) {}
-          var res = await rlcMod.playRlcMatch();
-          if (res && res.ok === false) { showToast(res.error || tl("Could not start the match."), "error"); }
-          else setStatus("launching", tl("Getting your match ready..."));
-          S = await window.hub.getState(); render();
-        } catch (e) { console.error("[hub+] play", e); }
+          try { closeModal(); } catch (e) {}
+          var r = await rlcMod.prepareRlcMatch();
+          var res = r.result || {};
+          if (res.ok === false || res.fixtureId == null) { showToast(res.error || tl("Could not start the match."), "error"); S = await window.hub.getState(); render(); return; }
+          S = r.snapshot || await window.hub.getState();
+          previewFx = res.fixtureId; previewSide = "mine"; bigList = "preview"; windowJustOpened = true;
+          render();
+        } catch (e) { console.error("[hub+] preview", e); try { showToast(tl("Could not start the match."), "error"); } catch (x) {} }
       })();
       return;
     }
@@ -750,9 +813,24 @@
       return;
     }
     if (act === "ss-fulltime" || act === "big-close") {
-      if (act === "ss-fulltime") { ev.preventDefault(); ev.stopPropagation(); }
+      var ft = null;
+      if (act === "ss-fulltime") {
+        ev.preventDefault(); ev.stopPropagation();
+        try {
+          var L = lookup(REF), fx = pseudoFx();
+          if (L && fx && fx.games.length) {
+            var meA = L.mt.a === L.me, opp = L.reg.field[meA ? L.mt.b : L.mt.a];
+            ft = Object.assign(fx, { rlcTemp: { evId: REF.evId, key: REF.key, r: REF.r, i: REF.i }, rlcNames: { home: L.reg.field[L.me].names.join(" & "), away: opp.names.join(" & "), mode: L.ev.mode }, played: !!L.mt.played });
+          }
+        } catch (e) { ft = null; }
+      }
       stopSeriesSimFrame(); seriesSim = null; REF = null;
-      if (act === "ss-fulltime") { bigList = null; render(); }
+      if (act === "ss-fulltime") {
+        RLC_FT = ft;
+        if (ft) { ftFx = ft.id; ftGame = ft.games.length - 1; officeOpen = false; bigList = "fulltime"; windowJustOpened = true; }
+        else bigList = null;
+        render();
+      }
     }
   }, true);
 })();

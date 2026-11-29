@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5.0
+
+- **RLCS 1v1 & 2v2** and **Esports World Cup** (rlc-events 1.4.0): your matches work like the game's 3v3 matches.
+  - *Play match* / *Watch match* opens the match preview first: the pitch with 1, 2 or 3 players, your line-up and the
+    opponent's, then Rocket League starts from there.
+  - After the series, the full-time screen shows each game with the score sheets (points, goals, assists, saves, shots),
+    the shots and the saves. It also shows after a simulated series (*Full time* button).
+
 ## v1.4.0
 
 - For RL Career Hub **0.2.0-beta.35** (and .34), with RLC Hub Addon Manager **v1.1**.

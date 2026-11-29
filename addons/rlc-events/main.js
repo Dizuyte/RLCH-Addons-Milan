@@ -170,7 +170,19 @@ module.exports = function (hub) {
     s[k] += v;
   }
   // un match (une manche) : buts selon le modele du jeu, prolongation si egalite, stats par joueur
-  function playGame(state, A, B, carsA, carsB, rand, stats) {
+  // feuille de match d'une manche (comme les lignes du jeu : points, buts, passes, arrets, tirs)
+  function lineOf(state, id, x, goals) {
+    const p = playerById(state, id);
+    x = x || {};
+    const g = goals != null ? goals : x.g | 0;
+    const l = { id, name: p ? p.name : null, goals: g, assists: x.a | 0, saves: x.sv | 0, shots: Math.max(x.sh | 0, g) };
+    l.points = x.score != null ? x.score | 0 : scoreOfLine(l);
+    return l;
+  }
+  function sumOf(lines, k) { return (lines || []).reduce((s, l) => s + (l[k] || 0), 0); }
+  function playGame(state, A, B, carsA, carsB, rand, stats, withLines) {
+    const loc = withLines ? {} : null;
+    const put = (id, k, v) => { addStat(stats, id, k, v); if (loc) addStat(loc, id, k, v); };
     const rt = simModel.rates(carsA, carsB);
     let ga = poisson(rt.home, rand), gb = poisson(rt.away, rand), ot = false;
     if (ga === gb) { ot = true; if (rand() < rt.share) ga++; else gb++; }
@@ -179,21 +191,23 @@ module.exports = function (hub) {
     const side = (S, O, goals, rate) => {
       const w = S.ids.map((id) => weightOf(state, id));
       const scorers = [];
-      for (const id of S.ids) addStat(stats, id, "gp", 1);
+      for (const id of S.ids) put(id, "gp", 1);
       for (let i = 0; i < goals; i++) {
         const id = pickWeighted(rand, S.ids, w);
         scorers.push(id);
-        addStat(stats, id, "g", 1); addStat(stats, id, "sh", 1);
-        if (S.ids.length > 1 && rand() < st.assisted) addStat(stats, S.ids.find((x) => x !== id), "a", 1);
+        put(id, "g", 1); put(id, "sh", 1);
+        if (S.ids.length > 1 && rand() < st.assisted) put(S.ids.find((x) => x !== id), "a", 1);
       }
       const missed = poisson(Math.max(0.2, rate * perGoalMiss), rand);
-      for (let i = 0; i < missed; i++) addStat(stats, pickWeighted(rand, S.ids, w), "sh", 1);
+      for (let i = 0; i < missed; i++) put(pickWeighted(rand, S.ids, w), "sh", 1);
       const saves = binom(rand, missed, st.saved);
-      for (let i = 0; i < saves; i++) addStat(stats, O.ids[Math.floor(rand() * O.ids.length)], "sv", 1);
+      for (let i = 0; i < saves; i++) put(O.ids[Math.floor(rand() * O.ids.length)], "sv", 1);
       return scorers;
     };
     const sa = side(A, B, ga, rt.home), sb = side(B, A, gb, rt.away);
-    return { a: ga, b: gb, ot, sa, sb };
+    const g = { a: ga, b: gb, ot, sa, sb };
+    if (loc) { g.la = A.ids.map((id) => lineOf(state, id, loc[id])); g.lb = B.ids.map((id) => lineOf(state, id, loc[id])); }
+    return g;
   }
   function playSeries(state, reg, mt, rand) {
     refreshIds(state, reg, mt.a); refreshIds(state, reg, mt.b);
@@ -825,7 +839,7 @@ module.exports = function (hub) {
     if (!mt.games) { mt.games = []; mt.wa = 0; mt.wb = 0; }
     let game = null, guard = 0;
     do {
-      game = playGame(state, A, B, ca, cb, rand, reg.stats);
+      game = playGame(state, A, B, ca, cb, rand, reg.stats, true);
       mt.games.push(game);
       if (game.a > game.b) mt.wa++; else mt.wb++;
     } while (all && mt.wa < need && mt.wb < need && guard++ < 15);
@@ -857,6 +871,18 @@ module.exports = function (hub) {
     if (!mt) return null;
     return { m, ev, reg, mt, r: ref.r, i: ref.i, me: entryOf(reg, state.userTeamId) };
   }
+  // une manche du tableau -> une manche du match du jeu (score, buteurs, feuilles de match)
+  function fxGame(g, meA) {
+    const out = { homeGoals: meA ? g.a : g.b, awayGoals: meA ? g.b : g.a, overtime: !!g.ot, homeScorers: (meA ? g.sa : g.sb) || [], awayScorers: (meA ? g.sb : g.sa) || [] };
+    const hl = meA ? g.la : g.lb, al = meA ? g.lb : g.la;
+    if (hl && al) {
+      out.homeLines = hl; out.awayLines = al;
+      out.homeShots = sumOf(hl, "shots"); out.awayShots = sumOf(al, "shots");
+      out.homeSaves = sumOf(hl, "saves"); out.awaySaves = sumOf(al, "saves");
+      if (g.you) out.you = g.you;
+    }
+    return out;
+  }
   function findTemp(state, ref) {
     return (state.fixtures || []).find((f) => f && f.rlcTemp && f.rlcTemp.evId === ref.evId && f.rlcTemp.key === ref.key && f.rlcTemp.r === ref.r && f.rlcTemp.i === ref.i) || null;
   }
@@ -874,7 +900,7 @@ module.exports = function (hub) {
       rlcTemp: ref, rlcNames: { home: mine.names.join(" & "), away: opp.names.join(" & "), comp: P.ev.name, round: ph ? ph.name : roundName(P.r, P.reg.R), n: ph ? ph.n : null, mode: P.ev.mode } };
     for (const g of P.mt.games || []) {
       const us = meA ? g.a : g.b, them = meA ? g.b : g.a;
-      fx.games.push({ homeGoals: us, awayGoals: them, overtime: !!g.ot, homeScorers: (meA ? g.sa : g.sb) || [], awayScorers: (meA ? g.sb : g.sa) || [] });
+      fx.games.push(fxGame(g, meA));
       if (us > them) fx.homeWins++; else fx.awayWins++;
     }
     state.fixtures.push(fx);
@@ -915,11 +941,19 @@ module.exports = function (hub) {
       return out;
     };
     const sMine = take(mine.ids, sides && sides.ours, us), sOpp = take(opp.ids, sides && sides.theirs, them);
-    const game = meA ? { a: us, b: them, ot: !!r.overtime, sa: sMine, sb: sOpp, live: true } : { a: them, b: us, ot: !!r.overtime, sa: sOpp, sb: sMine, live: true };
+    const lines = (ids, map, sc) => ids.map((id) => {
+      const x = (map && map.size && map.get(id)) || {};
+      return lineOf(state, id, { a: x.assists, sv: x.saves, sh: x.shots, score: x.score }, sc.filter((s) => s === id).length);
+    });
+    const lMine = lines(mine.ids, sides && sides.ours, sMine), lOpp = lines(opp.ids, sides && sides.theirs, sOpp);
+    const youL = lMine.find((l) => l.id === state.userPlayerId);
+    const you = youL ? { goals: youL.goals, assists: youL.assists, saves: youL.saves, shots: youL.shots } : null;
+    const game = meA ? { a: us, b: them, ot: !!r.overtime, sa: sMine, sb: sOpp, la: lMine, lb: lOpp, live: true } : { a: them, b: us, ot: !!r.overtime, sa: sOpp, sb: sMine, la: lOpp, lb: lMine, live: true };
+    if (you) game.you = you;
     if (!L.mt.games) { L.mt.games = []; L.mt.wa = 0; L.mt.wb = 0; }
     L.mt.games.push(game);
     if (game.a > game.b) L.mt.wa++; else L.mt.wb++;
-    fx.games.push({ homeGoals: us, awayGoals: them, overtime: !!r.overtime, homeScorers: sMine, awayScorers: sOpp });
+    fx.games.push(fxGame(game, meA));
     if (us > them) fx.homeWins++; else fx.awayWins++;
     const need = Math.ceil(L.mt.bo / 2);
     const over = L.mt.wa >= need || L.mt.wb >= need;
@@ -1058,14 +1092,14 @@ module.exports = function (hub) {
   }
   const prevSide = module.exports.sideLineup;
   module.exports.sideLineup = function (state, fx) {
-    if (fx && fx.rlcTemp) { const L = lookupRef(state, fx.rlcTemp); if (L && L.me >= 0) return L.reg.field[L.me].ids.slice(); }
+    if (fx && fx.rlcTemp) { const L = lookupRef(state, fx.rlcTemp); if (L && L.me >= 0) { if (!L.mt.played) refreshIds(state, L.reg, L.me); return L.reg.field[L.me].ids.slice(); } }
     return prevSide.apply(this, arguments);
   };
   const prevLineup = module.exports.lineupFor;
   module.exports.lineupFor = function (state, team, fx) {
     if (fx && fx.rlcTemp) {
       const L = lookupRef(state, fx.rlcTemp);
-      if (L && L.me >= 0) { const meA = L.mt.a === L.me; const e = team && team.id === state.userTeamId ? L.reg.field[L.me] : L.reg.field[meA ? L.mt.b : L.mt.a]; return e.ids.slice(); }
+      if (L && L.me >= 0) { const meA = L.mt.a === L.me; if (!L.mt.played) { refreshIds(state, L.reg, L.mt.a); refreshIds(state, L.reg, L.mt.b); } const e = team && team.id === state.userTeamId ? L.reg.field[L.me] : L.reg.field[meA ? L.mt.b : L.mt.a]; return e.ids.slice(); }
     }
     return prevLineup.apply(this, arguments);
   };
@@ -1085,6 +1119,15 @@ module.exports = function (hub) {
     let res = { ok: false };
     try { res = engine.rlcModes.simGame(state, !!(arg && arg.all)); } catch (err) { hub.log("sim game: " + err.message); res = { ok: false, error: String(err && err.message || err) }; }
     return { rlc: res, ok: res.ok, error: res.error };
+  });
+  // the match preview (pitch, line-ups) like a 3v3 match: the fixture is made, Rocket League starts from the preview
+  hub.action("prepare-match", (_x, state) => {
+    const tl = G("tl");
+    if (state.pendingMatch != null) return { ok: false, error: tl("Finish the match you are in first."), save: false };
+    let fx = null;
+    try { fx = engine.rlcModes.tempFixture(state, true); } catch (err) { hub.log("preview: " + err.message); }
+    if (!fx) return { ok: false, error: tl("There is no 1v1/2v2 match to play."), save: false };
+    return { ok: true, fixtureId: fx.id };
   });
   // play / watch it in Rocket League with the game's own launcher
   hub.action("play-match", (_x, state) => {
