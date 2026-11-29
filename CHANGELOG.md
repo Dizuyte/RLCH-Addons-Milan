@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.6.1
+
+- Conflicts with Filiphi's **Modifier** pack, so two addons doing the same job are never on in the same save (the one
+  turned on last wins):
+  - **Better betting** 1.0.1 and *Modifier: Betting*;
+  - **Scout levels** 1.3.1 and *Modifier: Club*;
+  - **Facility rent**, **Club business** and **My career** 1.3.1 and *Modifier: Late game*.
+
 ## v1.6.0
 
 - **1v1 & 2v2 titles** (new, manager and player careers): the winners of the game's own 1v1 and 2v2 events (RL Career
