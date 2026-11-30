@@ -1,6 +1,6 @@
 1v1 & 2v2 titles - addon for RLC Hub Addon Manager
 ==================================================
-Author: Milan   Version: 1.0.0   Game: RL Career Hub 0.2.0-beta.35   Career: manager and player careers / carriere manager et joueur
+Author: Milan   Version: 1.0.1   Game: RL Career Hub 0.2.0-beta.36   Career: manager and player careers / carriere manager et joueur
 
 EN
 --

@@ -1,6 +1,6 @@
 Better betting - addon for RLC Hub Addon Manager
 ================================================
-Author: Milan   Version: 1.0.0   Game: RL Career Hub 0.2.0-beta.35   Career: manager career only / carriere manager uniquement
+Author: Milan   Version: 1.0.1   Game: RL Career Hub 0.2.0-beta.36   Career: manager career only / carriere manager uniquement
 
 EN
 --

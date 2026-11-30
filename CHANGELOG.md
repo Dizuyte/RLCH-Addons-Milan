@@ -1,7 +1,10 @@
 # Changelog
 
-## v1.6.1
+## v1.7.0
 
+- For **RL Career Hub 0.2.0-beta.36** and RLC Hub Addon Manager **v1.2.1**: every addon checked on the new game version
+  (2 full seasons, manager and player careers, with and without Filiphi's Modifier, UI windows). Nothing to change in the
+  code: each addon only says it is made for 0.2.0-beta.36 now (new patch version so the updater picks it up).
 - Conflicts with Filiphi's **Modifier** pack, so two addons doing the same job are never on in the same save (the one
   turned on last wins):
   - **Better betting** 1.0.1 and *Modifier: Betting*;

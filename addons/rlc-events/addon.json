@@ -2,9 +2,9 @@
   "id": "rlc-events",
   "name": "RLCS events (shared)",
   "author": "Milan",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Shared engine of the RLCS 1v1 & 2v2 and Esports World Cup addons.",
-  "game": "0.2.0-beta.35",
+  "game": "0.2.0-beta.36",
   "careers": [
     "manager"
   ],

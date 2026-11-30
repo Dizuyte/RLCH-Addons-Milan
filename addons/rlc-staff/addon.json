@@ -2,9 +2,9 @@
   "id": "rlc-staff",
   "name": "RLC Enhancer staff (shared)",
   "author": "Milan",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Shared code of the RLC Enhancer staff addons (training coach, scout levels, facility rent, monthly expenses, media warning).",
-  "game": "0.2.0-beta.35",
+  "game": "0.2.0-beta.36",
   "careers": [
     "manager"
   ],
