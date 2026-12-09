@@ -308,7 +308,16 @@ module.exports = function (hub) {
     r.mailMonth = month;
     r.mailFrom = addDays(state.currentDate, 1);
     r.spent = [];
-    if (!lines.length) return;
+    // en realisme, la masse salariale paie les salaires : on dit combien ils coutent et si elle suffit
+    let wages = null;
+    try {
+      if (realism(state)) {
+        const tm = myTeam(state);
+        const bill = (teamWages(state, tm) || 0) + (staffWageBill(state) || 0) + (creatorWageBill(state) || 0);
+        if (tm && bill > 0) wages = { bill, budget: tm.wageBudget || 0 };
+      }
+    } catch (e) { wages = null; }
+    if (!lines.length && !wages) return;
     const order = { wages: 0, coach: 1, scouts: 2, rent: 3 };
     lines.sort((a, b) => (order[a.k] ?? 9) - (order[b.k] ?? 9));
     const total = lines.reduce((n, x) => n + x.amount, 0);
@@ -317,7 +326,7 @@ module.exports = function (hub) {
       type: "board",
       title: tl("Monthly expenses: {money} paid", { money: fmtMoney(total) }),
       body: tl("Here is what the club paid between {from} and {to}.", { from, to: state.currentDate }) + " " + tl("Total: {money}.", { money: fmtMoney(total) }),
-      data: { rlcExpenses: { from, to: state.currentDate, lines, total, budget: (t && t.budget) || 0 } },
+      data: { rlcExpenses: { from, to: state.currentDate, lines, total, budget: (t && t.budget) || 0, wages } },
     });
   }
 

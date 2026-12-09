@@ -2,15 +2,16 @@
   "id": "pro-presets",
   "name": "Pro presets",
   "author": "Matiyo",
-  "version": "1.3.1",
-  "description": "Every bot drives with one of its pro player's real presets: car, decal, wheels, boost, trail, goal explosion and paints, from ~78,000 pro replays (RLCareerProPresets by Matiyo). Settings in config.json.",
-  "game": "0.2.0-beta.36",
+  "version": "1.3.2",
+  "description": "Built into RL Career Hub since 0.2.0-beta.38 (Matiyo's presets are in the game now): this addon does nothing there and is hidden. Kept so older saves that use it still open.",
+  "game": "0.2.0-beta.38",
   "careers": [
     "manager",
     "player"
   ],
   "main": "main.js",
-  "default": true,
+  "default": false,
   "license": "Addon: all rights reserved (Milan). RLCareerProPresets: MIT (Matiyo), see LICENSE and NOTICE.txt",
-  "url": "https://github.com/Managone/RLCareerProPresets"
+  "url": "https://github.com/Managone/RLCareerProPresets",
+  "hidden": true
 }

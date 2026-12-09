@@ -2,9 +2,9 @@
   "id": "monthly-expenses",
   "name": "Monthly expenses mail",
   "author": "Milan",
-  "version": "1.3.1",
-  "description": "On the 1st of every month, the club accountant mails what the club paid: wages, coach, scouts, rent.",
-  "game": "0.2.0-beta.36",
+  "version": "1.3.2",
+  "description": "On the 1st of every month, the club accountant mails what the club paid (coach, scouts, rent, wages over the wage budget) and how much of the wage budget the wages use.",
+  "game": "0.2.0-beta.38",
   "careers": [
     "manager"
   ],
@@ -33,7 +33,9 @@
       "Here is what the club paid between {from} and {to}.": "Voici ce que le club a payé entre le {from} et le {to}.",
       "Total": "Total",
       "Money left in the bank: {money}.": "Il reste {money} en banque.",
-      "The club accountant": "Le comptable du club"
+      "The club accountant": "Le comptable du club",
+      "Wages: {bill} a week, {over} a week over your wage budget ({budget}). The board takes the overspend from the bank on the 1st.": "Salaires : {bill} par semaine, soit {over} par semaine au-dessus de ta masse salariale ({budget}). Le dépassement est pris en banque le 1er du mois.",
+      "Wages: {bill} a week, covered by your wage budget ({budget} a week). Nothing came out of the bank for them.": "Salaires : {bill} par semaine, couverts par ta masse salariale ({budget} par semaine). Rien n'est sorti de la banque pour eux."
     }
   }
 }

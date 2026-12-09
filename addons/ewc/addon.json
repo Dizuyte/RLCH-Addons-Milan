@@ -2,9 +2,9 @@
   "id": "ewc",
   "name": "Esports World Cup",
   "author": "Milan",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "The 3v3 Esports World Cup between Major 2 and the LCQ, like IRL: 15 invited clubs, an EWC Last Chance Qualifier, 2 GSL groups then playoffs, and the real $1,000,000 prize pool.",
-  "game": "0.2.0-beta.36",
+  "game": "0.2.0-beta.38",
   "careers": [
     "manager"
   ],

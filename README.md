@@ -1,7 +1,7 @@
 # RLCH Addons (Milan)
 
 Every feature of **RLC Enhancer**, as separate addons for **[RLC Hub Addon Manager](https://github.com/Dizuyte/RLC-Hub-Addon-Manager)**,
-the addon manager for RL Career Hub. By Milan (Dizuyte). Version **1.7.0**, for RL Career Hub **0.2.0-beta.36**.
+the addon manager for RL Career Hub. By Milan (Dizuyte). Version **1.8.0**, for RL Career Hub **0.2.0-beta.38**.
 
 Pick only what you want for each career: every addon is turned on or off for each save on the new-career screen.
 
@@ -30,7 +30,7 @@ Each addon folder has its own `README.txt` (English + French) explaining what it
 | **Monthly expenses mail** | `monthly-expenses` | Milan | On the 1st of every month, the club accountant mails what the club paid: wages, coach, scouts, rent. | `rlc-staff` | Manager |
 | **Multiple World Champion title** | `multi-world-champion` | Milan | A player who won the 3v3 Worlds several times shows "2x RLCS World Champion", "3x..." above his car. | - | Manager & player |
 | **My career** | `my-career` | Milan | Office > My career: your clubs, dates, why you left, titles and ranking season by season. The save takes the name of your current club when you change club. | - | Manager |
-| **Pro presets** | `pro-presets` | Matiyo | Every bot drives with one of its pro player's real presets: car, decal, wheels, boost, trail, goal explosion and paints, from ~78,000 pro replays (RLCareerProPresets by Matiyo). Settings in config.json. | - | Manager & player |
+| **Pro presets** | `pro-presets` | Matiyo | Built into RL Career Hub since 0.2.0-beta.38: hidden and does nothing there, kept for older saves. Before: every bot drives with one of its pro player's real presets (RLCareerProPresets by Matiyo). | - | Manager & player |
 | **RLCS 1v1 & 2v2** | `rlcs-1v1-2v2` | Milan | RLCS 1v1 and 2v2 Opens in every region and 1v1/2v2 World Championships with 8 entries (every region represented), with players you pick in your squad, their own titles and board targets. | `rlc-events` | Manager |
 | **Scout levels** | `scout-levels` | Milan | Scouts have levels 1 to 3 (wage and speed) that you choose in the Scouting window; new careers start with no scout. | `rlc-staff` | Manager |
 | **Starting transfer budget** | `start-budget` | Milan | On the new-career screen, choose the club's transfer budget at the start: the club's own, $250K, $1M, $3M or any amount. | - | Manager |

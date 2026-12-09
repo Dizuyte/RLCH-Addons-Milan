@@ -1,5 +1,6 @@
 /* Pro presets - addon for RLC Hub Addon Manager - (c) 2026 Milan. All rights reserved.
    Taken from RLC Enhancer v1.3. Main process: puts the RLCareerProPresets hook in the copy's start_match.py (once) and turns it on or off for each save before a match.
+   RL Career Hub 0.2.0-beta.38 has the presets built in: the addon then does nothing (kept so older saves still open with it).
    No copy, reuse or redistribution without Milan's written permission. */
 
 const fs = require("fs");
@@ -9,6 +10,7 @@ module.exports = function (hub) {
   const END = "# <<< RLC Hub Addon Manager pro presets hook <<<";
   const ANCHORS = ["# <<< RLCareerBotMixer hook <<<", 'spec = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))'];
   const flag = path.join(hub.dir, "ON");
+  let native = false;
   function setFlag(yes) {
     try { if (yes) fs.writeFileSync(flag, "1"); else if (fs.existsSync(flag)) fs.unlinkSync(flag); } catch (e) { hub.log("flag: " + e.message); }
   }
@@ -24,6 +26,14 @@ module.exports = function (hub) {
     if (start >= 0) {
       const end = lines.findIndex((l, i) => i > start && l.trim() === END);
       lines.splice(start, (end >= 0 ? end : start) - start + 1);
+    }
+    // RL Career Hub 0.2.0-beta.38+ dresses the bots with Matiyo's presets itself (rlbot/pro_liveries.py): no hook, nothing to do
+    if (fs.existsSync(path.join(path.dirname(target), "pro_liveries.py"))) {
+      native = true;
+      const clean = lines.join(eol);
+      if (clean !== raw) { fs.writeFileSync(target + ".tmp", clean, "utf8"); fs.renameSync(target + ".tmp", target); }
+      hub.log("pro presets are built into this game version: addon not needed, it does nothing");
+      return;
     }
     let at = -1;
     for (const a of ANCHORS) { at = lines.findIndex((l) => l.trim() === a); if (at >= 0) break; }
@@ -55,7 +65,7 @@ module.exports = function (hub) {
   try {
     const prev = hub.get("main", "playMatch");
     if (typeof prev === "function" && !prev.__hubPresets) {
-      const wrapped = function () { setFlag(hub.isOn()); return prev.apply(this, arguments); };
+      const wrapped = function () { setFlag(!native && hub.isOn()); return prev.apply(this, arguments); };
       wrapped.__hubPresets = true;
       hub.set("main", "playMatch", wrapped);
     }

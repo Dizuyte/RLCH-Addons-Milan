@@ -2,9 +2,9 @@
   "id": "multi-world-champion",
   "name": "Multiple World Champion title",
   "author": "Milan",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "A player who won the 3v3 Worlds several times shows \"2x RLCS World Champion\", \"3x...\" above his car.",
-  "game": "0.2.0-beta.36",
+  "game": "0.2.0-beta.38",
   "careers": [
     "manager",
     "player"

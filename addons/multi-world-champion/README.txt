@@ -1,6 +1,6 @@
 Multiple World Champion title - addon for RLC Hub Addon Manager
 =================================================
-Author: Milan   Version: 1.3.1   Game: RL Career Hub 0.2.0-beta.36   Career: manager and player careers / carriere manager et joueur
+Author: Milan   Version: 1.3.2   Game: RL Career Hub 0.2.0-beta.38   Career: manager and player careers / carriere manager et joueur
 
 EN
 --

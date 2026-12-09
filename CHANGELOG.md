@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.8.0
+
+- For **RL Career Hub 0.2.0-beta.38** and RLC Hub Addon Manager **v1.3**: every addon checked on the new game version
+  (2 full seasons, manager and player careers, with and without Filiphi's Modifier, UI windows, betting odds, 1v1/2v2
+  match preview and full time). Each addon says it is made for 0.2.0-beta.38 now (new patch version for the updater).
+- **Pro presets** 1.3.2: the game now dresses the bots with Matiyo's presets itself, in every save. The addon is hidden on
+  the new-career screen and does nothing on 0.2.0-beta.38 (it removes its old hook if one is left). Older saves that use
+  it still open.
+- **Monthly expenses mail** 1.3.2 (with **RLC staff** 1.3.2): the mail now says what the wages cost each week and if the
+  wage budget covers them ("covered by your wage budget, nothing came out of the bank") or by how much it is overspent
+  (the board takes the overspend from the bank on the 1st).
+
 ## v1.7.0
 
 - For **RL Career Hub 0.2.0-beta.36** and RLC Hub Addon Manager **v1.2.1**: every addon checked on the new game version

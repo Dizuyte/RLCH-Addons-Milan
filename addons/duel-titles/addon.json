@@ -2,9 +2,9 @@
   "id": "duel-titles",
   "name": "1v1 & 2v2 titles",
   "author": "Milan",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "The winners of the game's own 1v1 and 2v2 events get a title above their car: RLCS 1v1/2v2 World Champion and RLCS 1v1/2v2 Regional Champion. Works in player careers, and in manager careers without \"RLCS 1v1 & 2v2\" (which gives its own titles).",
-  "game": "0.2.0-beta.36",
+  "game": "0.2.0-beta.38",
   "careers": [
     "manager",
     "player"
